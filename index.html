@@ -487,6 +487,196 @@ footer b{color:#fff;font-weight:600}
 .tema-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.42)}
 .tema-btn svg{flex:none}
 
+
+/* ═══════════════════════════════════════════════════════════
+   Paciente en evaluación + registro de la atención (v1.1)
+   ═══════════════════════════════════════════════════════════ */
+.pac{border:1px solid var(--azul-borde);background:var(--azul-claro);border-radius:var(--radius);padding:13px 14px 11px;margin:8px 0 6px}
+.pac-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.pac-tit{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--azul-prof);display:flex;align-items:center;gap:7px}
+.pac-acts{display:flex;gap:7px;flex-wrap:wrap}
+.pac-btn{border:1.5px solid var(--azul);background:var(--surface);color:var(--azul-osc);font-family:inherit;font-size:12.5px;font-weight:600;
+  padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .14s}
+.pac-btn:hover{background:var(--azul);color:#fff}
+.pac-btn.reg b{background:var(--azul);color:#fff;border-radius:999px;padding:0 7px;font-size:11.5px;min-width:20px;text-align:center}
+.pac-btn.reg:hover b{background:#fff;color:var(--azul)}
+.pac-grid{display:grid;grid-template-columns:110px minmax(140px,1fr) minmax(170px,1.3fr);gap:10px}
+@media(max-width:620px){.pac-grid{grid-template-columns:1fr 1fr}.pac-grid .pac-f3{grid-column:1/-1}}
+.pac-grid .calc-field{margin:0}
+.pac-grid input{text-transform:none}
+.pac-grid input.pac-ini{text-transform:uppercase;letter-spacing:.06em}
+.pac-grid input.pac-ini::placeholder{text-transform:none;letter-spacing:0}
+.pac-note{font-size:11.5px;color:var(--tinta-soft);margin-top:9px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.pac-note svg{flex:none;margin-top:2px;color:var(--ok)}
+.pac-note b{color:var(--tinta)}
+
+.btn-reg{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff}
+.btn-reg:hover{filter:brightness(.92)}
+.add-ok{font-size:12.5px;font-weight:600;color:var(--ok);margin-top:9px;min-height:18px}
+.add-ok.err{color:var(--out)}
+
+/* botón flotante del registro */
+.reg-fab{position:fixed;right:18px;bottom:18px;z-index:60;display:none;align-items:center;gap:9px;background:var(--ok);color:#fff;
+  border:0;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 20px -6px rgba(0,0,0,.45)}
+.reg-fab.show{display:inline-flex;animation:fade .25s both}
+.reg-fab b{background:#fff;color:var(--ok);border-radius:999px;padding:1px 8px;font-size:12.5px}
+
+/* panel (modal) del registro */
+.reg-ov{position:fixed;inset:0;background:rgba(15,25,35,.55);z-index:80;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:28px 12px}
+.reg-ov.show{display:flex;animation:fade .2s both}
+.reg-box{background:var(--surface);border-radius:10px;max-width:720px;width:100%;box-shadow:0 20px 60px -15px rgba(0,0,0,.5);overflow:hidden}
+.reg-hd{background:var(--azul);color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.reg-hd h2{font-family:'Source Serif 4',Georgia,serif;font-size:18px;font-weight:700}
+.reg-x{background:rgba(255,255,255,.15);border:0;color:#fff;width:32px;height:32px;border-radius:50%;font-size:17px;cursor:pointer;flex:none}
+.reg-bd{padding:16px 18px 20px}
+.reg-pac{font-size:13.5px;color:var(--tinta);background:#fbfcfd;border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.55}
+.reg-pac b{color:var(--azul-prof)}
+.reg-alerta{font-size:12.5px;line-height:1.5;background:var(--out-soft);border:1px solid var(--out-bd);border-left:3px solid var(--out);
+  border-radius:6px;padding:10px 13px;margin-top:10px;color:var(--tinta);display:none}
+.reg-alerta.show{display:block}
+.reg-alerta b{color:var(--out)}
+.reg-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.reg-it{border:1px solid var(--line);border-left:3px solid var(--azul);border-radius:6px;padding:10px 40px 10px 12px;position:relative;font-size:13px;line-height:1.5;color:var(--tinta)}
+.reg-it .rt{display:block;font-size:12px;font-weight:700;color:var(--azul-osc);margin-bottom:2px}
+.reg-it .rx{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);
+  color:var(--tinta-soft);cursor:pointer;font-size:13px}
+.reg-it .rx:hover{border-color:var(--out);color:var(--out)}
+.reg-vacio{font-size:13px;color:var(--tinta-soft);padding:14px;border:1px dashed var(--line-strong);border-radius:6px;text-align:center}
+.reg-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.reg-sec h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--azul-prof);margin-bottom:9px}
+.reg-mail{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}
+@media(max-width:560px){.reg-mail{grid-template-columns:1fr}}
+.reg-mail .calc-field{margin:0}
+.reg-chk{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--tinta-soft);margin-top:8px;cursor:pointer}
+.reg-chk input{width:16px;height:16px;accent-color:var(--azul)}
+.reg-legal{font-size:11.5px;color:var(--tinta-soft);line-height:1.55;margin-top:10px}
+.reg-legal b{color:var(--tinta)}
+.btn-mail{padding:10px 16px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;border:1.5px solid var(--azul);background:var(--azul);color:#fff;white-space:nowrap}
+.btn-mail:hover{background:var(--azul-osc)}
+.btn-mail.warn{background:var(--amb);border-color:var(--amb)}
+.reg-acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.reg-acts button{flex:1 1 150px;padding:10px;border-radius:6px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;border:1.5px solid var(--azul)}
+.reg-acts .danger{border-color:var(--out);color:var(--out);background:var(--surface)}
+.reg-acts .danger:hover{background:var(--out-soft)}
+body.modal-open{overflow:hidden}
+#regPrint{display:none}
+
+/* ═══════════════════════════════════════════════════════════
+   Evaluación del dolor (protocolo PR-Dolor.PAL.01 HCHM–HRÑ)
+   ═══════════════════════════════════════════════════════════ */
+.dol-guia{margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--radius);background:#fbfcfd}
+.dol-guia>summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:13px;font-weight:700;color:var(--azul-osc);display:flex;align-items:center;gap:8px;user-select:none}
+.dol-guia>summary::-webkit-details-marker{display:none}
+.dol-guia>summary .ar{transition:transform .2s;font-size:9px;color:var(--azul)}
+.dol-guia[open]>summary .ar{transform:rotate(90deg)}
+.dol-guia-in{padding:0 14px 13px}
+.dol-tab{width:100%;border-collapse:collapse;font-size:12.5px}
+.dol-tab th,.dol-tab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.dol-tab th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--tinta-soft)}
+.dol-tab td b{color:var(--azul-prof)}
+.dol-guia-in p{font-size:12px;color:var(--tinta-soft);line-height:1.5;margin-top:9px}
+.dol-guia-in p b{color:var(--tinta)}
+
+.dol-pick{margin-top:14px}
+.dol-grp{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-soft);margin:10px 0 6px}
+.dol-ins{display:flex;gap:7px;flex-wrap:wrap}
+.dol-ins button{border:1.5px solid var(--line-strong);background:var(--surface);color:var(--tinta);font-family:inherit;font-size:13px;font-weight:600;
+  padding:8px 13px;border-radius:8px;cursor:pointer;text-align:left;line-height:1.25;transition:all .14s}
+.dol-ins button small{display:block;font-weight:500;font-size:11px;color:var(--tinta-soft);margin-top:1px}
+.dol-ins button:hover{border-color:var(--azul)}
+.dol-ins button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.dol-ins button.on small{color:#dce9f5}
+@media(max-width:560px){.dol-ins{display:grid;grid-template-columns:1fr 1fr}.dol-ins button{padding:8px 10px}}
+.dol-panel{scroll-margin-top:10px}
+
+.dol-panel{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+.dol-ficha{font-size:12.5px;color:var(--tinta-soft);line-height:1.5;margin:8px 0 4px}
+.dol-ficha b{color:var(--tinta)}
+.dol-ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px;background:#fbfcfd}
+.dol-ctx .calc-field{margin:0}
+.dol-ctx .full{grid-column:1/-1}
+
+.dol-q{border-bottom:1px solid var(--line);padding:12px 0}
+.dol-qt{font-size:13px;font-weight:700;color:var(--azul-prof);margin-bottom:7px;line-height:1.35}
+.dol-qt small{display:block;font-weight:500;color:var(--tinta-soft);font-size:12px;margin-top:2px}
+.dol-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.dol-scale button{padding:9px 0;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:5px;font-size:13px;font-weight:600;
+  font-family:inherit;color:var(--tinta-soft);cursor:pointer;transition:all .12s}
+.dol-scale button:hover{border-color:var(--azul);color:var(--azul)}
+.dol-scale button.on{background:var(--azul);border-color:var(--azul);color:#fff;font-weight:700}
+.dol-scale.pct button{font-size:12px}
+@media(max-width:560px){.dol-scale{grid-template-columns:repeat(6,1fr);gap:5px}.dol-scale button{padding:11px 0;font-size:14px}.dol-scale.pct button{font-size:12px}}
+.dol-anch{display:flex;justify-content:space-between;font-size:11px;color:var(--gris);margin-top:4px}
+
+.dol-opts{display:grid;gap:6px}
+.dol-opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--surface);
+  cursor:pointer;text-align:left;font-family:inherit;font-size:12.5px;color:var(--tinta);line-height:1.4;transition:all .12s;width:100%}
+.dol-opt:hover{border-color:var(--azul)}
+.dol-opt .sc{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--line);color:var(--tinta-soft)}
+.dol-opt .dl b{display:block;font-size:13px;color:var(--azul-prof)}
+.dol-opt.on{border-color:var(--azul);background:var(--azul-claro)}
+.dol-opt.on .sc{background:var(--azul);color:#fff}
+.dol-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+@media(max-width:560px){.dol-cats{grid-template-columns:1fr 1fr}}
+.dol-cats button{padding:14px 8px;border:1.5px solid var(--line-strong);border-radius:7px;background:var(--surface);font-family:inherit;font-size:14px;font-weight:700;color:var(--tinta);cursor:pointer}
+.dol-cats button:hover{border-color:var(--azul)}
+.dol-cats button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.dol-yn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.dol-yn:last-child{border-bottom:0}
+.dol-yn span{font-size:13.5px;color:var(--tinta)}
+.dol-yn .seg-tog{margin:0;flex:none}
+.dol-yn .seg-tog button{padding:7px 15px}
+.dol-yn .seg-tog button.on.no{background:var(--gris)}
+.dol-sub{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--azul-osc);margin:16px 0 4px;padding-top:10px;border-top:2px solid var(--azul-borde)}
+.dol-in{width:100%;padding:9px 11px;border:1.5px solid var(--line-strong);border-radius:6px;font-size:14px;font-family:inherit;color:var(--tinta);background:var(--surface)}
+.dol-in:focus{outline:0;border-color:var(--azul)}
+.dol-mm{display:flex;align-items:center;gap:10px;max-width:280px}
+.dol-mm input{flex:1}
+.dol-mm span{font-size:13px;font-weight:600;color:var(--tinta-soft)}
+
+.dol-res{margin-top:16px;border:1px solid var(--azul-borde);background:var(--azul-claro);border-radius:var(--radius);padding:14px 16px}
+.dol-res.vacio{background:var(--surface);border-style:dashed;border-color:var(--line-strong)}
+.dol-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dol-big .n{font-family:'Source Serif 4',Georgia,serif;font-size:34px;font-weight:700;color:var(--azul-prof);line-height:1}
+.dol-big .u{font-size:14px;font-weight:700;color:var(--azul-prof)}
+.dol-big .t{font-size:13px;font-weight:600;color:var(--tinta-soft)}
+.dol-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.dol-interp{margin-top:11px;padding-top:10px;border-top:1px solid var(--azul-borde);font-size:12.5px;color:var(--tinta);line-height:1.55}
+.dol-interp.alerta{border-top:0;margin-top:11px;background:var(--surface);border:1px solid var(--out-bd);border-left:3px solid var(--out);border-radius:6px;padding:10px 12px}
+.dol-interp b{color:var(--azul-prof)}
+.dol-interp.alerta b{color:var(--out)}
+.dol-falta{font-size:12.5px;color:var(--tinta-soft)}
+.dol-falta b{color:var(--tinta)}
+.dol-txt{margin-top:11px;font-size:12px;color:var(--tinta-soft);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:9px 11px;line-height:1.5}
+.dol-txt b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gris);margin-bottom:3px}
+
+/* rotación */
+.badge-val{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:4px;
+  background:var(--amb-soft);color:var(--amb);border:1px solid var(--amb-bd);vertical-align:middle;margin-left:6px;font-family:'Source Sans 3',sans-serif}
+
+/* modo noche para los bloques nuevos */
+.t-osc .reg-pac,.t-osc .dol-guia,.t-osc .dol-ctx{background:var(--panel)}
+.t-osc .reg-ov{background:rgba(0,0,0,.65)}
+.t-osc .reg-hd{background:#14293f}
+.t-osc .dol-scale button.on,.t-osc .dol-cats button.on,.t-osc .dol-ins button.on{color:#0f1620}
+.t-osc .dol-ins button.on small{color:#0f1620}
+.t-osc .dol-opt.on .sc{color:#0f1620}
+
+@media print{
+  .reg-fab,.reg-ov,.pac-acts,.pac-note,.dol-pick,.dol-guia,.add-ok{display:none!important}
+  .pac{background:#fff;border:1px solid #999}
+  .dol-scale button:not(.on),.dol-cats button:not(.on),.dol-opt:not(.on){display:none!important}
+  .dol-res{background:#f4f7fa}
+  body.print-reg>*:not(#regPrint){display:none!important}
+  body.print-reg #regPrint{display:block!important;font-size:12px;color:#000}
+  #regPrint h1{font-size:15px;border-bottom:2px solid #1C6EB7;padding-bottom:6px;margin-bottom:8px}
+  #regPrint .rp-pac{margin-bottom:10px}
+  #regPrint .rp-it{padding:6px 0;border-bottom:1px solid #ccc;break-inside:avoid}
+  #regPrint .rp-it b{display:block;font-size:10.5px;text-transform:uppercase;color:#1C6EB7}
+  #regPrint .rp-pie{margin-top:14px;font-size:10px;color:#555}
+}
+
 /* ===== Impresión ===== */
 @media print{
   /* El impreso siempre sale en claro, aunque la pantalla esté en modo noche. */
@@ -559,6 +749,10 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/></svg>
     Calculadoras
   </button>
+  <button class="tab" id="tabDolor" data-view="dolor">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    Dolor
+  </button>
   <button class="tab" id="tabEsas" data-view="esas">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18"/><path d="M6 20V10"/><path d="M12 20V4"/><path d="M18 20v-7"/></svg>
     ESAS
@@ -626,7 +820,7 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
   <section class="calc calc-open">
     <div class="calc-head">
       <svg class="cic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/></svg>
-      Calculadora de dosis diaria en gotas
+      Calculadoras de opioides
     </div>
     <div class="calc-body">
 
@@ -728,18 +922,112 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
         </div>
       </div>
 
-      <div class="calc-warn">
-        <b>Verifique la presentación que tiene en la mano.</b> Los mg por gota dependen del laboratorio: cambia tanto la concentración del frasco como el número de gotas que entrega su gotario. Seleccionar un laboratorio distinto al del frasco que está usando produce un error de dosis. Confirme siempre la etiqueta antes de calcular.<br><br>
-        El equivalente de morfina oral (OME) es una <b>aproximación poblacional</b> y se entrega solo como referencia para dimensionar la dosis. No debe usarse para rotar de opioide: la conversión entre opioides quedó fuera de esta versión mientras se valida.
+            <div class="tool-sep"></div>
+
+      <!-- Herramienta 3: conversión entre opioides (rotación) -->
+      <div class="tool-block">
+        <h3 class="tool-h">Conversión entre opioides (rotación) <span class="badge-val">Revisar con especialista</span></h3>
+        <p class="calc-intro">Estima la dosis equianalgésica al cambiar de un opioide a otro, usando el equivalente de morfina oral (OME) como puente. <b>Son aproximaciones poblacionales: un punto de partida, no un reemplazo del juicio clínico.</b> El rango sugerido ya descuenta la tolerancia cruzada incompleta.</p>
+        <div class="calc-grid">
+          <div class="calc-col">
+            <h4>Opioide actual</h4>
+            <div class="calc-field">
+              <label for="rFrom">Fármaco y vía</label>
+              <select id="rFrom"></select>
+            </div>
+            <div class="calc-field">
+              <label for="rDose" id="rDoseLab">Dosis diaria total</label>
+              <input id="rDose" type="number" min="0" step="any" placeholder="Ej. 60" inputmode="decimal">
+            </div>
+          </div>
+          <div class="calc-col">
+            <h4>Opioide de destino</h4>
+            <div class="calc-field">
+              <label for="rTo">Fármaco y vía</label>
+              <select id="rTo"></select>
+            </div>
+            <div class="calc-btns">
+              <button class="btn-calc" id="rCalc">Calcular</button>
+              <button class="btn-clear" id="rClear">Limpiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="dd-hint">¿El paciente usa gotas? Calcule primero la dosis diaria en mg con la herramienta de arriba y úsela aquí.</div>
+        <div class="calc-err" id="rErr"></div>
+        <div class="calc-res" id="rRes">
+          <div class="rrow"><span class="rlab">Equivalente de morfina oral del esquema actual</span><span class="rval" id="rEmo">—</span></div>
+          <div class="rrow"><span class="rlab">Dosis equianalgésica directa (sin reducción)</span><span class="rval" id="rDirect">—</span></div>
+          <div class="rrow"><span class="rlab">Rango sugerido para iniciar (reducción 25–50%)</span><span class="rval" id="rRange">—</span></div>
+          <div class="dd-hint" id="rDetail"></div>
+          <div class="mg-alerta" id="rAlerta"></div>
+        </div>
+        <div class="calc-warn">
+          <b>Antes de indicar la rotación.</b> Verifique en cada paciente, en especial en adulto mayor, insuficiencia renal o hepática y polifarmacia. La reducción se individualiza: <b>25%</b> si se rota por analgesia insuficiente; <b>30–50%</b> si es por toxicidad, fragilidad o edad avanzada; <b>50% o más</b> con dosis altas (más de 200 mg OME/día) o ante incertidumbre. La rotación a <b>metadona</b> no es lineal y requiere especialista: esta calculadora no la realiza. Indique rescate del 10–15% de la dosis diaria y reevalúe a las 24–72 h.
+        </div>
       </div>
 
-      <p class="calc-ref">Factores de equivalencia según el protocolo institucional «Opioides en Cuidados Paliativos» de la Dra. Ximena Pucheu Moris, Hospital Clínico Herminda Martín, Chillán, 2024. Las presentaciones en gotas corresponden a los productos vigentes en droguería SS Ñuble.</p>
+      <div class="calc-warn">
+        <b>Verifique la presentación que tiene en la mano.</b> Los mg por gota dependen del laboratorio: cambia tanto la concentración del frasco como el número de gotas que entrega su gotario. Seleccionar un laboratorio distinto al del frasco que está usando produce un error de dosis. Confirme siempre la etiqueta antes de calcular.<br><br>
+        El equivalente de morfina oral (OME) es una <b>aproximación poblacional</b> y se entrega solo como referencia para dimensionar la dosis. Para cambiar de opioide use la herramienta de conversión, que además aplica la reducción por tolerancia cruzada incompleta.
+      </div>
+
+      <p class="calc-ref">Factores de equivalencia y de conversión según el protocolo institucional «Opioides en Cuidados Paliativos» (sección 8.3) de la Dra. Ximena Pucheu Moris, Hospital Clínico Herminda Martín, Chillán, 2024. Las presentaciones en gotas corresponden a los productos vigentes en droguería SS Ñuble.</p>
 
     </div>
   </section>
   </div>
 </div>
 </div><!-- /viewCalc -->
+
+<div class="view" id="viewDolor">
+<div class="wrap">
+  <div class="calc-wrap">
+  <section class="calc calc-open">
+    <div class="calc-head">
+      <svg class="cic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Evaluación del dolor · escalas del protocolo institucional
+    </div>
+    <div class="calc-body">
+      <p class="calc-intro">Instrumentos del <b>Protocolo de Evaluación Integral del Dolor en Adultos con Necesidades de Atención Paliativa</b> (HCHM–HRÑ, PR-Dolor.PAL.01, 2026). <b>No hace falta aplicarlos todos</b>: se elige según la finalidad, la capacidad de autorreporte y la condición clínica. Las escalas miden intensidad o conductas; <b>no establecen por sí solas la causa, el mecanismo ni el tratamiento</b>. Si la persona tiene varios dolores, evalúe cada uno por separado y agréguelos al registro uno a uno.</p>
+
+      <div class="pac-slot"></div>
+
+      <details class="dol-guia">
+        <summary><span class="ar">▶</span> ¿Qué instrumento usar? (protocolo, punto 2.4)</summary>
+        <div class="dol-guia-in">
+          <table class="dol-tab">
+            <thead><tr><th>Finalidad o situación</th><th>Instrumento</th></tr></thead>
+            <tbody>
+              <tr><td>Medir intensidad cuando la persona puede autorreportar</td><td><b>Escala numérica</b> (preferente) o <b>escala verbal</b></td></tr>
+              <tr><td>Alternativa cuando comprende la tarea y puede marcar una línea</td><td><b>EVA</b></td></tr>
+              <tr><td>Demencia avanzada sin autorreporte fiable</td><td><b>PAINAD</b></td></tr>
+              <tr><td>Paciente crítico sin autorreporte, con conductas observables</td><td><b>CPOT</b> o <b>BPS</b> (según la unidad)</td></tr>
+              <tr><td>Profundizar en intensidad e interferencia</td><td><b>BPI</b>, forma breve</td></tr>
+              <tr><td>Apoyo ante sospecha de componente neuropático</td><td><b>DN4</b> completo</td></tr>
+            </tbody>
+          </table>
+          <p><b>Siempre intente primero el autorreporte</b>, con apoyos si hace falta (señalar, escribir, gestos, intérprete). La demencia, la afasia, el déficit sensorial o la ventilación mecánica no implican por sí solos que la persona no pueda comunicar su dolor, y no se asigna PAINAD por la sola presencia de afasia, TEA, discapacidad intelectual o barreras idiomáticas. Durante el seguimiento mantenga el <b>mismo instrumento</b>; si lo cambia, registre el motivo y no compare las puntuaciones como si fueran equivalentes.</p>
+          <p><b>Ante dolor de inicio brusco, rápidamente progresivo o con deterioro clínico</b>, nueva focalidad neurológica u otros signos de complicación aguda: comunique de inmediato al médico responsable y active el procedimiento institucional, sin retrasar la atención.</p>
+        </div>
+      </details>
+
+      <div class="dol-pick" id="dolPick"></div>
+      <div class="dol-panel" id="dolPanel"></div>
+
+      <div class="calc-warn">
+        <b>Cómo leer los resultados.</b> Las puntuaciones de intensidad no se usan para asignar automáticamente un tratamiento: una puntuación elevada motiva evaluación y alivio oportunos, verificando la seguridad de la opción terapéutica. Las escalas observacionales (PAINAD, CPOT, BPS) <b>no equivalen a una intensidad autorreportada</b> y una puntuación baja no prueba la ausencia de dolor. El profesional o el cuidador no asignan la puntuación en lugar de la persona. Los signos vitales no son, por sí solos, una medida del dolor.
+      </div>
+
+      <p class="calc-ref">
+        Hospital Clínico Herminda Martín – Hospital Regional de Ñuble. Protocolo Evaluación Integral del Dolor en Adultos con Necesidades de Atención Paliativa, PR-Dolor.PAL.01, 1.ª edición. Unidad de Alivio del Dolor y Cuidados Paliativos; noviembre 2026.<br>
+        PAINAD: Warden V, Hurley AC, Volicer L. J Am Med Dir Assoc. 2003;4(1):9–15. · CPOT: Gélinas C, et al. Am J Crit Care. 2006;15(4):420–427. · BPS: Payen JF, et al. Crit Care Med. 2001;29(12):2258–2263. · BPI: Cleeland CS, Ryan KM. Ann Acad Med Singapore. 1994;23(2):129–138. · DN4: Bouhassira D, et al. Pain. 2005;114(1–2):29–36; versión española: Pérez C, et al. Health Qual Life Outcomes. 2007;5:66.
+      </p>
+    </div>
+  </section>
+  </div>
+</div>
+</div><!-- /viewDolor -->
+
 
 <div class="view" id="viewEsas">
 <div class="wrap">
@@ -753,19 +1041,10 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
     <div class="calc-body">
       <p class="calc-intro">Escala de <b>evaluación de la intensidad de los síntomas</b> referida por la persona. Se usa la versión revisada validada en castellano (ESAS-r), con los términos que mejor rinden en población hispanohablante. Rinde más midiendo el <b>cambio en el tiempo</b> que como medición aislada: idealmente se aplica al ingreso y se repite en cada control. El resultado alimenta el parámetro 6 del NECPAL-Chile (síntomas persistentes).</p>
 
-      <div class="esas-id">
-        <div class="calc-field" style="margin:0">
-          <label for="eRef">Identificador de la evaluación</label>
-          <input id="eRef" type="text" maxlength="24" placeholder="ej. 1, 2, 3…" autocomplete="off">
-        </div>
-      </div>
-      <p class="esas-priv">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Sirve para saber a qué paciente corresponde cada escala. Use un <b>número correlativo</b> —el orden de la visita, por ejemplo— y anótelo junto al paciente en su agenda. <b>No escriba nombre, RUT, número de ficha ni ningún otro dato que identifique a la persona.</b></span>
-      </p>
+      <div class="pac-slot"></div>
       <p class="esas-priv">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-        <span><b>La evaluación no se guarda.</b> Todo el cálculo ocurre en su navegador y se pierde al recargar o cerrar la página. <b>Copie el resultado antes de pasar al paciente siguiente.</b></span>
+        <span><b>La evaluación no se guarda.</b> Todo el cálculo ocurre en su navegador y se pierde al recargar o cerrar la página. <b>Agréguelo al registro o cópielo antes de pasar al paciente siguiente.</b></span>
       </p>
 
       <p class="esas-instr">Por favor, marque el número que describa mejor cómo se siente <b>ahora</b>:</p>
@@ -790,7 +1069,8 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
       <div class="esas-nec" id="eNec"></div>
 
       <div class="calc-btns no-print" style="max-width:620px">
-        <button class="btn-calc" id="eCopy">Copiar resultado como texto</button>
+        <button class="btn-calc btn-reg" id="eAdd">Agregar al registro</button>
+        <button class="btn-clear" id="eCopy">Copiar</button>
         <button class="btn-clear" id="ePrint">Imprimir</button>
         <button class="btn-clear" id="eReset">Limpiar</button>
       </div>
@@ -823,16 +1103,7 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
       NECPAL-Chile · Identificación de necesidades de atención paliativa
     </div>
     <div class="calc-body">
-      <div class="esas-id">
-        <div class="calc-field" style="margin:0">
-          <label for="nRef">Identificador de la evaluación</label>
-          <input id="nRef" type="text" maxlength="24" placeholder="ej. 1, 2, 3…" autocomplete="off">
-        </div>
-      </div>
-      <p class="esas-priv">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>Es el mismo identificador de la pestaña ESAS: lo que escriba aquí se refleja allá y viceversa. Use un <b>número correlativo</b> y anótelo junto al paciente en su agenda. <b>No escriba nombre, RUT, número de ficha ni ningún otro dato que identifique a la persona.</b></span>
-      </p>
+      <div class="pac-slot"></div>
 
       <p class="calc-intro">Instrumento de <b>identificación</b> de personas con enfermedad crónica avanzada que requieren atención paliativa; es el que indica aplicar la Orientación Técnica de Cuidados Paliativos Universales. Se aplica en dos pasos: la pregunta sorpresa y, si esta es positiva, la revisión de los nueve parámetros. Está pensado para ser respondido por <b>personal médico y/o de enfermería que conozca a la persona y su evolución</b>, preferentemente de forma interdisciplinaria y con criterios clínicos: no requiere exámenes adicionales.</p>
 
@@ -872,7 +1143,8 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
 
       <div class="nec-acc" id="necAcc">
         <div class="calc-btns no-print" style="max-width:620px">
-          <button class="btn-calc" id="necCopy">Copiar resultado como texto</button>
+          <button class="btn-calc btn-reg" id="necAdd">Agregar al registro</button>
+          <button class="btn-clear" id="necCopy">Copiar</button>
           <button class="btn-clear" id="necReset">Reiniciar</button>
         </div>
         <div class="esas-copy-ok" id="necCopyOk"></div>
@@ -908,7 +1180,8 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
       <div class="nec40-res" id="nec40Res"></div>
 
       <div class="calc-btns no-print" style="max-width:620px">
-        <button class="btn-calc" id="nec40Copy">Copiar resultado como texto</button>
+        <button class="btn-calc btn-reg" id="nec40Add">Agregar al registro</button>
+        <button class="btn-clear" id="nec40Copy">Copiar</button>
         <button class="btn-clear" id="nec40Reset">Limpiar</button>
       </div>
       <div class="esas-copy-ok" id="nec40CopyOk"></div>
@@ -932,6 +1205,7 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
   <div class="sources">
     <b>Fuentes clínicas</b>
     Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.<br>
+    Protocolo Evaluación Integral del Dolor en Adultos con Necesidades de Atención Paliativa, PR-Dolor.PAL.01. Hospital Clínico Herminda Martín – Hospital Regional de Ñuble, 2026.<br>
     Orientación Técnica Cuidados Paliativos Universales, MINSAL Chile, 2022 (Ley N°21.375).<br>
     NICE Clinical Guideline CG140 — Palliative care for adults: strong opioids for pain relief (2012, rev. 2016).<br>
     WHO Guidelines for the Pharmacological and Radiotherapeutic Management of Cancer Pain in Adults and Adolescents, 2018.
@@ -939,7 +1213,7 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
   <div class="credit">
     <div class="credit-txt">
       Diseño y desarrollo: QF Alejandro Cares Carrasco · Validación clínica: Dra. Ximena Pucheu Moris
-      <span class="ver">Versión 1.0 · julio 2026</span>
+      <span class="ver">Versión 1.1 · diciembre 2026</span>
     </div>
     <button class="tema-btn" id="temaBtn" type="button" aria-pressed="false">
       <svg class="ic-luna" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -952,6 +1226,54 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
     </div>
   </div>
 </div></footer>
+
+<button class="reg-fab no-print" id="regFab" type="button" aria-haspopup="dialog">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+  Registro de la atención <b id="regFabN">0</b>
+</button>
+
+<div class="reg-ov" id="regOv" role="dialog" aria-modal="true" aria-labelledby="regTit">
+  <div class="reg-box">
+    <div class="reg-hd">
+      <h2 id="regTit">Registro de la atención</h2>
+      <button class="reg-x" id="regX" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="reg-bd">
+      <div class="reg-pac" id="regPac"></div>
+      <div class="reg-alerta" id="regAlerta"></div>
+      <div class="reg-list" id="regList"></div>
+
+      <div class="reg-acts">
+        <button class="btn-calc" id="regCopy" type="button">Copiar todo para la ficha</button>
+        <button class="btn-clear" id="regPrintBtn" type="button">Imprimir</button>
+      </div>
+      <div class="esas-copy-ok" id="regCopyOk"></div>
+
+      <div class="reg-sec">
+        <h3>Enviar a mi correo institucional</h3>
+        <div class="reg-mail">
+          <div class="calc-field">
+            <label for="regMail">Su correo institucional</label>
+            <input id="regMail" type="email" autocomplete="email" placeholder="nombre.apellido@redsalud.gob.cl" inputmode="email">
+          </div>
+          <button class="btn-mail" id="regSend" type="button">Abrir correo</button>
+        </div>
+        <label class="reg-chk"><input type="checkbox" id="regMailRec"> Recordar mi correo en este dispositivo (solo su dirección, nunca datos del paciente)</label>
+        <div class="reg-alerta" id="regMailAlerta"></div>
+        <p class="reg-legal">Se abrirá <b>su propio programa de correo</b> con el mensaje ya redactado; usted revisa y envía. Esta página no envía ni recibe nada: no tiene servidor y no guarda los resultados. El asunto del correo no lleva datos del paciente. <b>El contenido es dato sensible de salud</b> (Ley 20.584, art. 12; Ley 19.628): envíelo solo a su casilla institucional, no lo reenvíe, y <b>elimínelo una vez registrado en la ficha clínica</b>. Si no se abre su correo, use «Copiar todo» y péguelo en un mensaje nuevo.</p>
+      </div>
+
+      <div class="reg-sec">
+        <div class="reg-acts" style="margin-top:0">
+          <button class="danger" id="regNuevo" type="button">Terminar y pasar al siguiente paciente</button>
+        </div>
+        <p class="reg-legal">Borra la identificación, el registro y todas las escalas de esta página. Hágalo siempre entre un paciente y otro para no mezclar resultados.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="regPrint"></div>
 
 <script>
 const DATA = [{"id": 1, "nombre": "AMITRIPTILINA (Clorhidrato)", "presentacion": "Comprimido 25 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Dolor neuropático"], "via": "Oral", "dosis": "25–100 mg/día. Iniciar en dosis baja y titular.", "notas": ["Su indicación en CPU es el dolor con componente neuropático y parestesias por lesión de nervios (no la depresión).", "La OOTT recomienda EVITAR tricíclicos como amitriptilina para depresión en personas mayores o con enfermedad avanzada, por efectos autonómicos y sedantes.", "Efectos anticolinérgicos: xerostomía, constipación, ortostatismo, visión borrosa, retención urinaria. Precaución en adulto mayor y dosis altas."], "refs": ["OOTT CPU MINSAL 2022, Tabla 12 (antidepresivos), p.51", "OOTT CPU MINSAL 2022, manejo de la depresión, p.144"], "opioide": false, "controlado": false}, {"id": 2, "nombre": "BUPRENORFINA", "presentacion": "Parche 35 mcg/h", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor"], "via": "Transdérmica", "dosis": "Naïve: parche 5 µg/h cada 7 días, o 35 µg/h c/72–96 h según presentación. Reevaluar analgesia a 24–72 h; cambios de dosis con intervalos ≥72 h.", "notas": ["Opioide fuerte agonista parcial μ de alta afinidad; opción preferente en insuficiencia renal avanzada y en antecedente de trastorno por uso de opioides.", "Inicio de acción lento: mantener analgesia previa al iniciar. No iniciar el parche en dolor agudo, inestable o no controlado.", "Segura en insuficiencia renal (TFG <30) sin ajuste significativo; menos sedación y estreñimiento que morfina.", "Para dolor irruptivo son válidos los rescates con morfina de acción rápida (no se ha observado antagonismo clínico relevante; se evita usar ambos a horario).", "Al suspender, el efecto persiste 12–24 h por disociación lenta del receptor. Equivalencia referencial: 17,5–35 µg/h ≈ 30–60 mg de morfina oral/día (no extrapolar linealmente)."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 10 (parches transdérmicos), p.49"], "opioide": true, "controlado": false}, {"id": 3, "nombre": "CELECOXIB", "presentacion": "Comprimido 200 mg", "clasificacion": "Analgésicos y antiinflamatorios", "sintomas": ["Dolor"], "via": "Oral", "dosis": "200 mg/día.", "notas": ["AINE selectivo COX-2, coadyuvante analgésico.", "Asociar AINE a opioides potencia el efecto analgésico.", "Precaución cardiovascular, renal y gastrointestinal."], "refs": ["OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": false, "controlado": false}, {"id": 4, "nombre": "CLORPROMAZINA (Clorhidrato)", "presentacion": "Comprimido 100 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación", "Náusea y vómito"], "via": "Oral", "dosis": "Titular según síntoma y respuesta.", "notas": ["Antipsicótico sedante; alternativa en delirium hiperactivo.", "Vigilar hipotensión, sedación y efectos extrapiramidales."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 5, "nombre": "DEXAMETASONA", "presentacion": "Ampollas 4 mg/ml", "clasificacion": "Hormonas y metabolismo", "sintomas": ["Dolor", "Náusea y vómito", "Anorexia", "Disnea", "Edema / compresión"], "via": "IM / EV / SC", "dosis": "4–8 mg c/8–12 h. Uso oral, EV o subcutáneo.", "notas": ["Corticoide de amplio uso en CPU: compresión medular, tumores intracraneanos, distensión de cápsula hepática, disnea y obstrucción intestinal.", "Usar como toma única o máx. 2 dosis respetando ciclo circadiano; evitar dosis nocturnas (insomnio).", "Acompañar de protección gástrica en dosis altas o factores de riesgo. Monitorear glicemia en diabéticos. Vigilar candidiasis orofaríngea en uso prolongado."], "refs": ["OOTT CPU MINSAL 2022, Tabla 15 (corticoesteroides), p.52"], "opioide": false, "controlado": false}, {"id": 6, "nombre": "DEXAMETASONA", "presentacion": "Comprimidos 4 mg", "clasificacion": "Hormonas y metabolismo", "sintomas": ["Dolor", "Náusea y vómito", "Anorexia", "Disnea"], "via": "Oral", "dosis": "4–8 mg c/8–12 h. Preferir toma matinal.", "notas": ["Corticoide multipropósito en CPU.", "Toma única o máx. 2 dosis respetando ciclo circadiano; evitar dosis nocturnas.", "Protección gástrica en dosis altas o riesgo de gastropatía. Monitorear glicemia."], "refs": ["OOTT CPU MINSAL 2022, Tabla 15 (corticoesteroides), p.52"], "opioide": false, "controlado": false}, {"id": 7, "nombre": "DOMPERIDONA", "presentacion": "Solución oral para gotas 10 mg/mL", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Náusea y vómito"], "via": "Oral", "dosis": "10 mg c/6–8 h.", "notas": ["Procinético antiemético.", "Uso preventivo con opioides debe ser transitorio (primeros 5–7 días) por desarrollo de tolerancia al efecto.", "Precaución por prolongación de QT."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63"], "opioide": false, "controlado": false}, {"id": 8, "nombre": "DULOXETINA", "presentacion": "Comprimido 30 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Dolor neuropático"], "via": "Oral", "dosis": "30–60 mg/día. Iniciar en dosis baja.", "notas": ["Indicada en CPU para el dolor neuropático que no responde bien a opioides (post-mastectomía, dolor de miembro fantasma, polineuropatía diabética).", "Tiene además efecto antidepresivo, pero su entrada en el arsenal CPU es como coadyuvante analgésico neuropático.", "Iniciar en dosis baja por somnolencia y mareos; puede causar cefalea, sequedad bucal y constipación."], "refs": ["OOTT CPU MINSAL 2022, Tabla 12 (antidepresivos), p.51"], "opioide": false, "controlado": false}, {"id": 9, "nombre": "ENEMA EVACUANTE", "presentacion": "Fosfato de Sodio Monobásico 19 g + Fosfato de Sodio Dibásico 7 g", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Constipación"], "via": "Rectal", "dosis": "Según necesidad ante impactación o falta de respuesta a laxantes orales.", "notas": ["Reservar para constipación refractaria o impactación fecal."], "refs": ["OOTT CPU MINSAL 2022, Tabla 16 (laxantes), p.57"], "opioide": false, "controlado": false}, {"id": 10, "nombre": "ESCITALOPRAM", "presentacion": "Comprimido 10 mg", "clasificacion": "Antidepresivo", "sintomas": ["Ánimo / depresión", "Ansiedad"], "via": "Oral", "dosis": "10 mg/día.", "notas": ["ISRS de primera línea para depresión en enfermedad avanzada (mismo grupo que citalopram, 20–40 mg); buena seguridad.", "Acompañar siempre del manejo de síntomas no controlados e intervención psicosocial.", "Vigilar prolongación de QT a dosis altas."], "refs": ["OOTT CPU MINSAL 2022, manejo de la depresión, p.144"], "opioide": false, "controlado": false}, {"id": 11, "nombre": "ESCOPOLAMINA", "presentacion": "Ampolla 20 mg/ml", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Secreciones (estertores)", "Náusea y vómito"], "via": "IM / EV / SC", "dosis": "N-butilescopolamina 20–60 mg/día según cuantía de secreciones.", "notas": ["Antisecretor clave para estertores en fin de vida; iniciar precozmente.", "También útil en obstrucción/sub-oclusión intestinal maligna."], "refs": ["OOTT CPU MINSAL 2022, manejo de disnea, p.57", "OOTT CPU MINSAL 2022, manejo de secreciones, p.57"], "opioide": false, "controlado": false}, {"id": 12, "nombre": "FUROSEMIDA", "presentacion": "Solución inyectable 20 mg/mL", "clasificacion": "Cardiovascular", "sintomas": ["Disnea", "Edema / compresión"], "via": "EV / IM", "dosis": "Según respuesta clínica.", "notas": ["Manejo de congestión y edema sintomático.", "Vigilar función renal y electrolitos."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 13, "nombre": "HALOPERIDOL (Decanoato)", "presentacion": "Comprimido 1 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación", "Náusea y vómito"], "via": "Oral", "dosis": "1–5 mg c/8–12–24 h (náusea/vómito).", "notas": ["Antipsicótico de elección en delirium y antiemético en CPU.", "Evitar asociar metoclopramida con haloperidol.", "Atención a interacción con carbamazepina."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63"], "opioide": false, "controlado": false}, {"id": 14, "nombre": "HALOPERIDOL (Decanoato)", "presentacion": "Solución inyectable 5 mg/mL", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación", "Náusea y vómito", "Sedación paliativa"], "via": "IM / EV / SC", "dosis": "Náusea/vómito: 1–5 mg c/8–24 h. Sedación/delirium: inducción 2,5–10 mg c/8 h; infusión continua 1–5 mg/h (máx. 300 mg/día).", "notas": ["De elección para delirium por vía SC o EV; se puede mezclar con casi todos los fármacos.", "Vía parenteral en agitación o náusea con intolerancia oral.", "Ampolla 5 mg/mL. Atención a interacción con carbamazepina y fármacos que prolongan QT."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63", "OOTT CPU MINSAL 2022, Tabla 24 (haloperidol en sedación), p.86"], "opioide": false, "controlado": false}, {"id": 15, "nombre": "KETOROLACO", "presentacion": "Solución inyectable 30 mg/mL", "clasificacion": "Analgésicos y antiinflamatorios", "sintomas": ["Dolor"], "via": "IM / EV", "dosis": "30 mg. Uso por tiempo breve.", "notas": ["AINE potente coadyuvante; asociar a opioides potencia la analgesia.", "Riesgo gastrointestinal y renal: uso acotado en el tiempo.", "Acompañar de protección gástrica en pacientes con factores de riesgo."], "refs": ["OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": false, "controlado": false}, {"id": 16, "nombre": "KETOROLACO", "presentacion": "Comprimido 10 mg", "clasificacion": "Analgésicos y antiinflamatorios", "sintomas": ["Dolor"], "via": "Oral", "dosis": "10 mg c/6–8 h. Uso por tiempo breve.", "notas": ["AINE coadyuvante analgésico; asociar a opioides potencia la analgesia.", "Uso acotado en el tiempo por riesgo gastrointestinal y renal.", "Acompañar de protección gástrica en pacientes con factores de riesgo."], "refs": ["OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": false, "controlado": false}, {"id": 17, "nombre": "LACTULOSA", "presentacion": "Solución oral 65%", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Constipación"], "via": "Oral", "dosis": "15–45 mL/día fraccionado en 1–2 tomas, de preferencia en la noche. Latencia 1–2 días.", "notas": ["Laxante osmótico de primera línea; con opioides apoyar SIEMPRE con laxante durante todo el tratamiento.", "Produce heces más blandas."], "refs": ["OOTT CPU MINSAL 2022, Tabla 16 (laxantes), p.57", "OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": false, "controlado": false}, {"id": 18, "nombre": "MELATONINA", "presentacion": "Comprimido 3 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Insomnio"], "via": "Oral", "dosis": "3 mg en la noche.", "notas": ["Inicio de tratamiento de trastornos del sueño en adultos y niños."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 19, "nombre": "METAMIZOL (Sódico)", "presentacion": "Comprimido 300 mg", "clasificacion": "Analgésicos y antiinflamatorios", "sintomas": ["Dolor"], "via": "Oral", "dosis": "300 mg–1 g c/6–8 h.", "notas": ["Analgésico/antipirético no opioide.", "Vigilar discrasias sanguíneas (agranulocitosis, infrecuente)."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 20, "nombre": "METAMIZOL (Sódico)", "presentacion": "Solución inyectable 0,5 g/mL", "clasificacion": "Analgésicos y antiinflamatorios", "sintomas": ["Dolor"], "via": "IM / EV", "dosis": "1–2 g c/6–8 h.", "notas": ["Analgésico parenteral potente. Administración EV lenta."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 21, "nombre": "METOCLOPRAMIDA", "presentacion": "Comprimido 10 mg", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Náusea y vómito"], "via": "Oral", "dosis": "10 mg c/6–8 h.", "notas": ["Procinético antiemético; privilegiar vía oral en uso preventivo.", "Uso preventivo con opioides transitorio (5–7 días).", "No asociar con haloperidol. Riesgo de efectos extrapiramidales."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63"], "opioide": false, "controlado": false}, {"id": 22, "nombre": "METOCLOPRAMIDA", "presentacion": "Solución inyectable 10 mg/2 mL", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Náusea y vómito"], "via": "IM / EV / SC", "dosis": "10 mg c/6–8 h.", "notas": ["Rotar a vía SC si no tolera vía oral.", "No asociar con haloperidol."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63"], "opioide": false, "controlado": false}, {"id": 23, "nombre": "MIDAZOLAM", "presentacion": "Solución inyectable 5 mg/mL", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Sedación paliativa"], "via": "SC (de elección) / EV", "dosis": "Inducción SC: 2,5–5 mg c/4 h. BIC SC: 15–30 mg/24 h. Rescate: 2,5–5 mg o 1/6 de la dosis diaria. EV en urgencia: 1,5–3,5 mg en bolo lento c/5 min hasta sedación objetivo. Máx. 240 mg/día.", "notas": ["Fármaco de primera línea en sedación paliativa ante síntoma refractario.", "Vía de elección subcutánea; EV reservada a urgencias (asfixia, hemorragia masiva) o cuando ya existe vía venosa permeable.", "Las dosis dependen del nivel de conciencia basal, la fragilidad de la persona y el antecedente de resistencia a benzodiacepinas.", "Si tras la dosis de inducción persiste agitación o el síntoma refractario, administrar dosis de rescate."], "refs": ["OOTT CPU MINSAL 2022, Tabla 23 (midazolam en sedación), p.86"], "opioide": false, "controlado": false}, {"id": 24, "nombre": "MIRTAZAPINA", "presentacion": "Comprimido 30 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Ánimo / depresión", "Insomnio", "Anorexia"], "via": "Oral", "dosis": "15–30 mg en la noche.", "notas": ["Antidepresivo útil cuando coexisten depresión, insomnio y baja de peso/anorexia.", "Su perfil sedante y orexígeno la hace conveniente en este escenario combinado.", "Administrar en la noche; rango 15–30 mg."], "refs": ["OOTT CPU MINSAL 2022, Tabla 12 (antidepresivos), p.51", "OOTT CPU MINSAL 2022, manejo de la depresión, p.144"], "opioide": false, "controlado": false}, {"id": 25, "nombre": "MORFINA", "presentacion": "Solución inyectable 10 mg/mL", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor", "Disnea"], "via": "EV / SC", "dosis": "Naïve: 2,5–5 mg SC/EV titulando; en adulto mayor o frágil iniciar al 50% (1,25–2,5 mg). Rescate 10–15% de la dosis diaria total, hasta c/1 h. Relación oral:parenteral ≈ 2–3:1. Sin dosis techo. Disnea: dosis bajas regulares.", "notas": ["Opioide fuerte de referencia y patrón para el cálculo de equivalentes de morfina oral (EMO). Primera línea salvo contraindicación.", "Para uso SC, diluir la ampolla en suero fisiológico para facilitar titulación domiciliaria. En disnea, dosis bajas regulares son efectivas y seguras.", "Insuficiencia renal (TFG <30): se acumulan metabolitos M3G/M6G → neurotoxicidad, sedación, mioclonías. Reducir dosis y espaciar; preferir fentanilo, buprenorfina o metadona.", "Insuficiencia hepática: reducir dosis e intervalo; vigilar encefalopatía.", "Estreñimiento universal y sin tolerancia: iniciar profilaxis con laxante el mismo día. Náuseas frecuentes al inicio (~30%).", "Depresión respiratoria: rara con titulación adecuada. Ante FR <8/min, miosis puntiforme o deterioro de conciencia, suspender y administrar naloxona titulada (0,04–0,1 mg EV en bolos), evitando reversión brusca."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": true, "controlado": false}, {"id": 26, "nombre": "MORFINA", "presentacion": "Solución gotas 20 mg/mL", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor", "Disnea"], "via": "Oral", "dosis": "Naïve: 2,5–5 mg VO c/4 h (gotas al 2%: 20 mg = 16 gotas = 1 cc). Adulto mayor: iniciar al 50%. Rescate 10–15% de la dosis diaria total c/1 h s/p. Reevaluar a 24 h y ajustar al alza 30–50% si es necesario.", "notas": ["Morfina oral de liberación inmediata: primera línea para titulación y rescate del dolor irruptivo. Una vez estable, convertir a liberación prolongada.", "Si se requieren >3 rescates/día de forma sostenida, sumar a la dosis basal y reajustar.", "Insuficiencia renal: acumulación de metabolitos; reducir dosis y espaciar. Iniciar al 50% en adulto mayor/fragilidad.", "Profilaxis de estreñimiento desde el primer día; prevenir náuseas iniciales."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": true, "controlado": false}, {"id": 27, "nombre": "MORFINA", "presentacion": "Comprimido 30 mg Liberación Prolongada", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor"], "via": "Oral", "dosis": "Comprimido LP 30 mg c/12 h como dosis basal, una vez titulada la dosis diaria con morfina de liberación inmediata. Sin dosis techo.", "notas": ["Morfina oral de liberación prolongada para la dosis basal pautada por reloj (no por demanda).", "Mantener SIEMPRE rescates con morfina de liberación inmediata (10–15% de la dosis diaria total).", "Insuficiencia renal: precaución por acumulación de metabolitos; preferir alternativas si TFG <30.", "Profilaxis de estreñimiento sistemática durante todo el tratamiento."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 9 (opioides potentes), p.48"], "opioide": true, "controlado": false}, {"id": 28, "nombre": "NISTATINA", "presentacion": "Suspensión oral 100.000 UI/mL", "clasificacion": "Antifúngicos", "sintomas": ["Cuidado de boca"], "via": "Oral (tópica)", "dosis": "Según indicación (enjuague/deglución).", "notas": ["Candidiasis orofaríngea, frecuente con corticoides."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 29, "nombre": "OMEPRAZOL", "presentacion": "Cápsula c/gránulos c/recubrimiento entérico 20 mg", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Protección gástrica"], "via": "Oral", "dosis": "20 mg/día.", "notas": ["Protección gástrica al usar AINE o corticoides en dosis altas o factores de riesgo de gastropatía."], "refs": ["OOTT CPU MINSAL 2022, Tabla 15 (corticoesteroides), p.52"], "opioide": false, "controlado": false}, {"id": 30, "nombre": "ONDASENTRON", "presentacion": "Comprimidos 4 y/o 8 mg", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Náusea y vómito"], "via": "Oral", "dosis": "4–8 mg c/8 h.", "notas": ["Antiemético potente para náusea/vómito refractario.", "Vigilar constipación (sinergia con opioides) y prolongación de QT."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63"], "opioide": false, "controlado": false}, {"id": 31, "nombre": "ONDASENTRON", "presentacion": "ampollas 4 mg /2 ml y/o 8 mg/4 mL", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Náusea y vómito"], "via": "EV / SC / IM", "dosis": "4–8 mg c/8 h.", "notas": ["Antiemético parenteral; rotar desde vía oral si no tolera.", "Vigilar constipación y QT."], "refs": ["OOTT CPU MINSAL 2022, Tabla 18 (náuseas y vómitos), p.63"], "opioide": false, "controlado": false}, {"id": 32, "nombre": "PICOSULFATO DE SODIO", "presentacion": "Frasco gota 7,5 mg/ml", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Constipación"], "via": "Oral", "dosis": "5–15 mg/día (≈20 gotas = 1 mL), de preferencia con la cena. Latencia 2–6 h.", "notas": ["Laxante estimulante; asociar a osmótico según necesidad.", "Puede causar dolor abdominal tipo cólico."], "refs": ["OOTT CPU MINSAL 2022, Tabla 16 (laxantes), p.57"], "opioide": false, "controlado": false}, {"id": 33, "nombre": "POLIETILENGLICOL (PEG)", "presentacion": "Polvo para suspensión oral", "clasificacion": "Tracto digestivo y metabolismo", "sintomas": ["Constipación"], "via": "Oral", "dosis": "17 g (1 sobre) al día. Dosis altas 30–60 g/día.", "notas": ["Laxante osmótico (macrogol) de primera línea; produce heces más blandas.", "Con opioides, apoyar siempre durante todo el tratamiento."], "refs": ["OOTT CPU MINSAL 2022, Tabla 16 (laxantes), p.57"], "opioide": false, "controlado": false}, {"id": 34, "nombre": "PREGABALINA", "presentacion": "Comprimido 75 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Dolor neuropático"], "via": "Oral", "dosis": "75–600 mg/día. Iniciar escalonado con mínima dosis efectiva.", "notas": ["Indicada en dolor neuropático puro o mixto.", "Ajustar dosis en adulto mayor y en falla renal. Puede causar somnolencia y mareos; efecto analgésico tras varios días de uso."], "refs": ["OOTT CPU MINSAL 2022, Tabla 13 (anticonvulsivantes), p.51"], "opioide": false, "controlado": false}, {"id": 35, "nombre": "QUETIAPINA", "presentacion": "Comprimido 25 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación", "Insomnio", "Ansiedad"], "via": "Oral", "dosis": "25 mg/noche; titular.", "notas": ["Antipsicótico sedante; continuidad psiquiátrica y delirium en adulto mayor.", "Vigilar sedación e hipotensión."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 36, "nombre": "QUETIAPINA", "presentacion": "Comprimido 100 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación"], "via": "Oral", "dosis": "Según continuidad de tratamiento; titular.", "notas": ["Continuidad de tratamiento psiquiátrico crónico compensado."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 37, "nombre": "RISPERIDONA", "presentacion": "Comprimido 1 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación"], "via": "Oral", "dosis": "0,5–1 mg/día; titular.", "notas": ["Antipsicótico en delirium y continuidad psiquiátrica.", "Vigilar efectos extrapiramidales."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 38, "nombre": "RISPERIDONA", "presentacion": "Frasco gotas 1 mg/ml", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Delirium / agitación"], "via": "Oral", "dosis": "Titular en gotas según respuesta.", "notas": ["Forma líquida para titulación fina o intolerancia a sólidos."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}, {"id": 39, "nombre": "SERTRALINA", "presentacion": "Comprimido 50 mg", "clasificacion": "Sistema nervioso y músculo estriado", "sintomas": ["Ánimo / depresión", "Ansiedad"], "via": "Oral", "dosis": "50–200 mg/día.", "notas": ["ISRS de primera línea para depresión en personas con enfermedad avanzada; tan efectivo como los tricíclicos y con mayor seguridad.", "Primer paso del manejo de la depresión en CPU: aliviar los síntomas no controlados (en particular el dolor) y ofrecer intervención psicosocial.", "Rango habitual 50–200 mg/día."], "refs": ["OOTT CPU MINSAL 2022, manejo de la depresión, p.144"], "opioide": false, "controlado": false}, {"id": 40, "nombre": "TRAMADOL (Clorhidrato)", "presentacion": "Comprimido 50 mg", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor"], "via": "Oral", "dosis": "Inicio: 25 mg c/8 h. Titular a 50 mg c/6–8 h. Máx. 400 mg/día (300 mg/día en >75 años).", "notas": ["Opioide débil con techo terapéutico; útil en dolor leve a moderado y en dolor mixto con componente neuropático leve por su efecto noradrenérgico.", "Insuficiencia renal (TFG <30): reducir 50% o evitar, espaciar a c/12 h. Insuficiencia hepática Child B: reducir; Child C: evitar.", "Adulto mayor/fragilidad: iniciar al 50%; vigilar sedación, caídas, delirium e hiponatremia.", "Interacciones clave: riesgo de síndrome serotoninérgico con ISRS/IRSN/IMAO/triptanes/linezolid. Inhibidores potentes del CYP2D6 (paroxetina, fluoxetina, bupropión) reducen su eficacia. Sumatorio depresor con benzodiacepinas.", "Riesgo de convulsiones (baja el umbral): evitar en epilepsia mal controlada. Su techo lo hace inadecuado para dolor severo."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 8 (opioides débiles), p.47"], "opioide": true, "controlado": false}, {"id": 41, "nombre": "TRAMADOL (Clorhidrato)", "presentacion": "Solución oral para gotas 100 mg/mL", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor"], "via": "Oral", "dosis": "Inicio: 25 mg c/8 h en gotas; titular a 50 mg c/6–8 h. Máx. 400 mg/día (300 mg/día en >75 años).", "notas": ["Opioide débil, forma líquida para titulación fina e inicio a dosis baja.", "Insuficiencia renal (TFG <30): reducir 50% o evitar. Adulto mayor: iniciar al 50%.", "Riesgo serotoninérgico con otros serotoninérgicos; riesgo de convulsiones (no usar en epilepsia mal controlada)."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 8 (opioides débiles), p.47"], "opioide": true, "controlado": false}, {"id": 42, "nombre": "TRAMADOL (Clorhidrato)", "presentacion": "Comprimido liberación prolongada 100 mg", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor"], "via": "Oral", "dosis": "Una vez estable con liberación inmediata, considerar LP 50–100 mg c/12 h. Máx. 400 mg/día (300 mg/día en >75 años).", "notas": ["Opioide débil de liberación prolongada para la fase de mantención, tras controlar el dolor con formas de acción rápida.", "Insuficiencia renal/hepática: ajustar como en las demás formas; precaución en adulto mayor.", "Mantener vigilancia de riesgo serotoninérgico y convulsivo. Techo terapéutico: no apto para dolor severo."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 8 (opioides débiles), p.47"], "opioide": true, "controlado": false}, {"id": 43, "nombre": "TRAMADOL / PARACETAMOL", "presentacion": "Comprimido 325/37.5 mg", "clasificacion": "Analgésico Opioide", "sintomas": ["Dolor"], "via": "Oral", "dosis": "37,5 mg tramadol / 325 mg paracetamol, 1 comprimido c/6–8 h. Respetar el tope de tramadol (400 mg/día; 300 mg/día en >75 años) y la dosis máxima de paracetamol.", "notas": ["Combinación para dolor leve a moderado; aporta el efecto del tramadol (opioide débil) más paracetamol.", "Mismas precauciones del tramadol: riesgo serotoninérgico, convulsivo, y ajuste en insuficiencia renal/hepática y adulto mayor.", "Vigilar la dosis acumulada de paracetamol; con warfarina y paracetamol ≥2 g/día de forma crónica, monitorizar INR."], "refs": ["Pucheu Moris X. Protocolo clínico: Opioides en Cuidados Paliativos, v1.0. Servicio de Alivio del Dolor y Cuidados Paliativos, Hospital Clínico Herminda Martín, Chillán, 2024.", "OOTT CPU MINSAL 2022, Tabla 8 (opioides débiles), p.47"], "opioide": true, "controlado": false}, {"id": 44, "nombre": "ZOPICLONA", "presentacion": "Comprimido 7,5 mg", "clasificacion": "Inductor del sueño", "sintomas": ["Insomnio"], "via": "Oral", "dosis": "7,5 mg en la noche.", "notas": ["Inductor del sueño; uso por tiempo acotado (riesgo de dependencia)."], "refs": ["OOTT Cuidados Paliativos Universales, MINSAL Chile 2022"], "opioide": false, "controlado": false}];
@@ -1428,10 +1750,9 @@ eOtroNom.addEventListener('input',()=>{
   recalcular();
 });
 
-/* Resumen en texto plano para pegar en la ficha clínica.
-   No incluye ningún dato identificable: solo la referencia de ronda. */
+/* Resumen en texto plano para pegar en la ficha clínica. La identificación
+   del paciente va solo en el encabezado del registro, no en cada resultado. */
 function resumenESAS(){
-  const ref=(document.getElementById('eRef').value||'').trim();
   const partes=[];
   ESAS_ITEMS.forEach(it=>{
     const v=eVal[it.id];
@@ -1448,7 +1769,6 @@ function resumenESAS(){
   if(on && ov!==undefined && ov!==null && nivel(ov)===3) sev.push(on.toLowerCase());
 
   const cab=['ESAS-r'];
-  if(ref) cab.push('Ref. '+ref);
 
   let t = cab.join(' · ')+'. '+partes.join('; ')+'. ';
   t += `Total ${tot}/100 (${marcados} de 10 síntomas evaluados). `;
@@ -1483,11 +1803,11 @@ document.getElementById('ePrint').onclick=()=>window.print();
 
 document.getElementById('eReset').onclick=()=>{
   ESAS_ITEMS.concat([ESAS_OTRO]).forEach(it=>{ eVal[it.id]=null; pintarItem(it); });
-  ['eRef','nRef','eOtroNom'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('eOtroNom').value='';
   document.getElementById('eCopyOk').textContent='';
   document.getElementById('lbl-otro').textContent='Otro problema';
   recalcular();
-  document.getElementById('viewEsas').scrollIntoView({behavior:'smooth',block:'start'});
+  if(document.getElementById('viewEsas').classList.contains('active')) document.getElementById('viewEsas').scrollIntoView({behavior:'smooth',block:'start'});
 };
 
 ESAS_ITEMS.concat([ESAS_OTRO]).forEach(pintarItem);
@@ -1660,9 +1980,7 @@ document.getElementById('necSi').onclick=()=>{
 
 function necResumen(){
   if(necPS===null) return null;
-  const ref=(document.getElementById('eRef').value||'').trim();
   const cab=['NECPAL-Chile'];
-  if(ref) cab.push('Ref. '+ref);
   let t=cab.join(' · ')+'. ';
   if(necPS===false) return t+'Pregunta sorpresa negativa (me sorprendería). NECPAL negativo; reevaluar ante cambios clínicos.';
   const m=NEC_PARAMS.filter(p=>necOn[p.n]);
@@ -1772,9 +2090,7 @@ function nec40Resumen(){
   if(!m.length) return null;
   const n=m.length;
   const est = n<=2 ? ['Estadio I','38 meses'] : (n<=4 ? ['Estadio II','17,2 meses'] : ['Estadio III','3,6 meses']);
-  const ref=(document.getElementById('eRef').value||'').trim();
   const cab=['NECPAL 4.0 (aproximación pronóstica, complementaria)'];
-  if(ref) cab.push('Ref. '+ref);
   let t=cab.join(' · ')+'. ';
   t+=`${n} de 6 parámetros presentes: ${m.map(p=>p.t.toLowerCase()).join(', ')}. `;
   t+=`${est[0]}; mediana de supervivencia en la cohorte de validación ${est[1]}. `;
@@ -1800,13 +2116,6 @@ necPintar(); necCalcular(); nec40Pintar();
    página sigue el modo del sistema; el botón la cambia para
    esta sesión.
    ═══════════════════════════════════════════════════════════ */
-/* El identificador es uno solo, aunque aparezca en las dos pestañas. */
-(function(){
-  const a=document.getElementById('eRef'), b=document.getElementById('nRef');
-  if(!a||!b) return;
-  a.addEventListener('input',()=>{ b.value=a.value; });
-  b.addEventListener('input',()=>{ a.value=b.value; });
-})();
 
 (function(){
   const raiz=document.documentElement, btn=document.getElementById('temaBtn');
@@ -1837,9 +2146,583 @@ necPintar(); necCalcular(); nec40Pintar();
   aplicar();
 })();
 
+
+/* ══════════════════════════════════════════════════════════
+   Conversión entre opioides (rotación)
+   Factores: protocolo «Opioides en Cuidados Paliativos» de la
+   Dra. X. Pucheu M. (HCHM, 2024), sección 8.3. Recuperada de la
+   versión de junio 2026.
+   "emo" = mg de morfina oral/día que equivalen a 1 unidad/día
+   del fármaco (o a 1 µg/h en el parche).
+     Morfina oral 30 mg = referencia
+     Morfina SC 10–15 mg ≈ morfina oral 30 mg  → 2,5
+     Tramadol oral 150 mg ≈ morfina oral 30 mg → 0,2
+     Buprenorfina TD 17,5–35 µg/h ≈ 30–60 mg OME → ~1,7 por µg/h
+   Solo opioides del arsenal CPU SS Ñuble. Sin metadona.
+   ══════════════════════════════════════════════════════════ */
+const OPIOIDS = [
+  {id:'morf_o',  label:'Morfina — oral (gotas o comprimido)', emo:1.0, unit:'mg/día', maxDia:null},
+  {id:'morf_sc', label:'Morfina — subcutánea (ampolla)',      emo:2.5, unit:'mg/día', maxDia:null},
+  {id:'tram_o',  label:'Tramadol — oral (gotas o comprimido)',emo:0.2, unit:'mg/día', maxDia:400},
+  {id:'bupre_td',label:'Buprenorfina — transdérmica (parche)',emo:1.7, unit:'µg/h',   maxDia:null}
+];
+(function(){
+  const rFrom=document.getElementById('rFrom'), rTo=document.getElementById('rTo');
+  const rDose=document.getElementById('rDose'), rDoseLab=document.getElementById('rDoseLab');
+  const rRes=document.getElementById('rRes'), rErr=document.getElementById('rErr');
+  const rEmo=document.getElementById('rEmo'), rDirect=document.getElementById('rDirect'), rRange=document.getElementById('rRange');
+  const rDetail=document.getElementById('rDetail'), rAlerta=document.getElementById('rAlerta');
+  if(!rFrom) return;
+  const opts='<option value="">Seleccione…</option>'+OPIOIDS.map(o=>`<option value="${o.id}">${o.label}</option>`).join('');
+  rFrom.innerHTML=opts; rTo.innerHTML=opts;
+  const find=id=>OPIOIDS.find(o=>o.id===id);
+  const f1=n=>(Math.round(n*10)/10).toLocaleString('es-CL');
+
+  rFrom.onchange=()=>{
+    const f=find(rFrom.value);
+    rDoseLab.textContent = f && f.unit==='µg/h' ? 'Concentración del parche (µg/h)' : 'Dosis diaria total (mg/día)';
+    rDose.placeholder = f && f.unit==='µg/h' ? 'Ej. 35' : 'Ej. 60';
+  };
+
+  document.getElementById('rCalc').onclick=()=>{
+    rErr.classList.remove('show'); rRes.classList.remove('show'); rAlerta.classList.remove('show');
+    const f=find(rFrom.value), t=find(rTo.value), dose=parseFloat(rDose.value);
+    const err=m=>{ rErr.textContent=m; rErr.classList.add('show'); };
+    if(!f||!t) return err('Seleccione el opioide actual y el de destino.');
+    if(!(dose>0)) return err('Ingrese una dosis válida (mayor que cero).');
+    if(f.id===t.id) return err('El opioide actual y el de destino son el mismo.');
+    const emo=dose*f.emo, direct=emo/t.emo, lo=direct*0.5, hi=direct*0.75;
+    rEmo.innerHTML=`${f1(emo)} <small>mg OME/día</small>`;
+    rDirect.innerHTML=`${f1(direct)} <small>${t.unit}</small>`;
+    rRange.innerHTML=`${f1(lo)} – ${f1(hi)} <small>${t.unit}</small>`;
+    rDetail.textContent=`${f1(dose)} ${f.unit} × ${f.emo.toLocaleString('es-CL')} = ${f1(emo)} mg OME/día; ÷ ${t.emo.toLocaleString('es-CL')} = ${f1(direct)} ${t.unit}. El rango aplica una reducción de 25% (extremo alto) a 50% (extremo bajo).`;
+    const al=[];
+    if(emo>200) al.push('<b>Dosis alta (más de 200 mg OME/día).</b> Considere una reducción de 50% o más y apoyo del equipo especialista.');
+    if(t.maxDia && lo>t.maxDia) al.push(`<b>Supera la dosis máxima de ${t.label.split(' —')[0].toLowerCase()}</b> (${t.maxDia} mg/día; 300 mg/día en mayores de 75 años) incluso con la reducción: no es un destino adecuado para este esquema.`);
+    else if(t.maxDia && hi>t.maxDia) al.push(`<b>Parte del rango supera la dosis máxima de tramadol</b> (${t.maxDia} mg/día; 300 mg/día en mayores de 75 años).`);
+    if(t.unit==='µg/h') al.push('<b>Los parches no se fraccionan.</b> Ajuste a la concentración disponible (arsenal CPU: 35 µg/h) y cubra el inicio con rescates, ya que el parche tarda en alcanzar efecto.');
+    if(al.length){ rAlerta.innerHTML=al.join('<br>'); rAlerta.classList.add('show'); }
+    rRes.classList.add('show');
+  };
+  document.getElementById('rClear').onclick=()=>{
+    rFrom.value='';rTo.value='';rDose.value='';rFrom.onchange();
+    rRes.classList.remove('show'); rErr.classList.remove('show');
+  };
+})();
+
+/* ══════════════════════════════════════════════════════════
+   Paciente en evaluación y registro de la atención
+   ──────────────────────────────────────────────────────────
+   Resguardos de datos sensibles (Ley 20.584 art. 12–13;
+   Ley 19.628, modificada por Ley 21.719):
+   · La página no tiene servidor: nada sale del navegador salvo
+     cuando el profesional copia, imprime o abre SU correo.
+   · Minimización: solo iniciales y n.º de ficha; nunca nombre
+     ni RUT. El asunto del correo no lleva datos del paciente.
+   · Nada se guarda en el dispositivo. La única excepción, y
+     solo si el profesional lo pide, es SU dirección de correo.
+   · «Nuevo paciente» borra todo para no mezclar resultados.
+   ══════════════════════════════════════════════════════════ */
+const PAC={ini:'',fic:'',pro:''};
+const REG=[];          // {tit, txt}
+let REG_ID=null;       // identificador vigente al agregar la primera entrada
+const LS_MAIL='cpu_correo_profesional';
+
+const ICO_USER='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+const ICO_LOCK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+function pacHTML(){ return `
+<div class="pac">
+  <div class="pac-top">
+    <span class="pac-tit">${ICO_USER} Paciente en evaluación</span>
+    <span class="pac-acts">
+      <button type="button" class="pac-btn reg" data-act="reg">Ver registro <b class="regN">0</b></button>
+      <button type="button" class="pac-btn" data-act="nuevo">Nuevo paciente</button>
+    </span>
+  </div>
+  <div class="pac-grid">
+    <div class="calc-field"><label>Iniciales</label><input class="pac-in pac-ini" data-k="ini" aria-label="Iniciales del paciente" maxlength="5" placeholder="ej. JPR" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+    <div class="calc-field"><label>N.º de ficha clínica</label><input class="pac-in" data-k="fic" aria-label="Número de ficha clínica" maxlength="14" placeholder="ej. 12345" autocomplete="off" spellcheck="false"></div>
+    <div class="calc-field pac-f3"><label>Profesional que evalúa <span style="font-weight:500">(opcional)</span></label><input class="pac-in" data-k="pro" aria-label="Profesional que evalúa" maxlength="60" placeholder="ej. E.U. M. Soto" autocomplete="off"></div>
+  </div>
+  <p class="pac-note">${ICO_LOCK}<span>Use <b>solo iniciales y número de ficha</b>: bastan para ubicar al paciente en Rayen. <b>No escriba nombre completo ni RUT.</b> Nada se guarda: los datos viven en esta pestaña del navegador hasta que pulse «Nuevo paciente» o cierre la página. Es la misma identificación para todas las escalas.</span></p>
+  <div class="reg-alerta pac-rut"></div>
+</div>`; }
+
+document.querySelectorAll('.pac-slot').forEach(s=>s.innerHTML=pacHTML());
+
+const pareceRut=v=>/^\d{1,2}\.?\d{3}\.?\d{3}\s*-?\s*[\dkK]$/.test(v.trim());
+function pacId(){
+  const p=[];
+  if(PAC.ini) p.push(PAC.ini.toUpperCase());
+  if(PAC.fic) p.push('ficha '+PAC.fic);
+  return p.join(' · ');
+}
+function pacSync(){
+  document.querySelectorAll('.pac-in').forEach(i=>{ if(i.value!==PAC[i.dataset.k]) i.value=PAC[i.dataset.k]; });
+  const rut = PAC.fic && pareceRut(PAC.fic);
+  document.querySelectorAll('.pac-rut').forEach(a=>{
+    a.classList.toggle('show',!!rut);
+    a.innerHTML = rut ? '<b>Esto parece un RUT.</b> Si su establecimiento usa el RUT como número de ficha, anote solo lo indispensable para reconocer al paciente (por ejemplo, los últimos 4 dígitos junto con las iniciales). Evite que el RUT completo viaje por correo.' : '';
+  });
+  regUI();
+}
+document.addEventListener('input',e=>{
+  const i=e.target.closest('.pac-in'); if(!i) return;
+  let v=i.value;
+  if(i.dataset.k==='ini') v=v.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,'').toUpperCase();
+  PAC[i.dataset.k]=v;
+  if(i.value!==v) i.value=v;
+  pacSync();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pac-btn'); if(!b) return;
+  if(b.dataset.act==='reg') regAbrir();
+  if(b.dataset.act==='nuevo') nuevoPaciente();
+});
+
+/* ---------- registro ---------- */
+const regFab=document.getElementById('regFab'), regOv=document.getElementById('regOv');
+const regList=document.getElementById('regList'), regPac=document.getElementById('regPac'), regAlerta=document.getElementById('regAlerta');
+const regCopyOk=document.getElementById('regCopyOk');
+const regMail=document.getElementById('regMail'), regMailRec=document.getElementById('regMailRec');
+const regSend=document.getElementById('regSend'), regMailAlerta=document.getElementById('regMailAlerta');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dos=n=>String(n).padStart(2,'0');
+function fechaHora(d){ d=d||new Date(); return `${dos(d.getDate())}-${dos(d.getMonth()+1)}-${d.getFullYear()} ${dos(d.getHours())}:${dos(d.getMinutes())}`; }
+
+/* Agrega un resultado. Devuelve el texto del aviso para mostrar junto al botón. */
+function regAgregar(tit, txt, aviso){
+  const msg=(t,err)=>{ if(aviso){ aviso.className='add-ok'+(err?' err':''); aviso.textContent=t; } };
+  if(!txt){ msg('Complete el instrumento antes de agregarlo al registro.',true); return false; }
+  if(REG.some(r=>r.txt===txt)){ msg('Este resultado ya está en el registro.',true); return false; }
+  if(!REG.length) REG_ID=pacId();
+  REG.push({tit,txt});
+  regUI();
+  msg(`Agregado al registro (${REG.length}).`+(pacId()?'':' Recuerde anotar las iniciales y el n.º de ficha.'));
+  return true;
+}
+function regUI(){
+  regFab.classList.toggle('show',REG.length>0);
+  document.getElementById('regFabN').textContent=REG.length;
+  document.querySelectorAll('.regN').forEach(n=>n.textContent=REG.length);
+  if(regOv.classList.contains('show')) regRender();
+}
+function idCambiado(){ return REG.length>0 && REG_ID!==null && REG_ID!==pacId(); }
+function regRender(){
+  const id=pacId();
+  regPac.innerHTML = `<b>Paciente:</b> ${id?esc(id):'<span style="color:var(--out)">sin identificar — anote iniciales y n.º de ficha en la parte superior de cualquier escala</span>'}<br>`+
+    `<b>Fecha:</b> ${fechaHora()}`+(PAC.pro?`<br><b>Profesional:</b> ${esc(PAC.pro)}`:'');
+  regAlerta.classList.toggle('show',idCambiado());
+  regAlerta.innerHTML = idCambiado() ? `<b>La identificación cambió después de agregar resultados</b> (antes: ${esc(REG_ID||'sin identificar')}). Verifique que todos correspondan a la misma persona y elimine los que no.` : '';
+  regList.innerHTML = REG.length ? REG.map((r,i)=>`<div class="reg-it"><span class="rt">${i+1}. ${esc(r.tit)}</span>${esc(r.txt)}<button class="rx" type="button" data-i="${i}" aria-label="Quitar">✕</button></div>`).join('')
+    : '<div class="reg-vacio">Aún no hay resultados. Use «Agregar al registro» en cada escala que aplique.</div>';
+}
+regList.addEventListener('click',e=>{
+  const b=e.target.closest('.rx'); if(!b) return;
+  REG.splice(+b.dataset.i,1);
+  if(!REG.length) REG_ID=null;
+  regUI();
+});
+function regTexto(){
+  const l=[];
+  l.push('Registro de evaluación · Recursos Clínicos CPU, SS Ñuble');
+  l.push('Paciente: '+(pacId()||'sin identificar'));
+  l.push('Fecha: '+fechaHora());
+  if(PAC.pro) l.push('Profesional: '+PAC.pro);
+  l.push('');
+  REG.forEach((r,i)=>l.push(`${i+1}. ${r.txt}`));
+  return l.join('\n');
+}
+function regAbrir(){
+  regRender(); regCopyOk.textContent=''; regMailAlerta.classList.remove('show');
+  regOv.classList.add('show'); document.body.classList.add('modal-open');
+  document.getElementById('regX').focus();
+}
+function regCerrar(){ regOv.classList.remove('show'); document.body.classList.remove('modal-open'); }
+regFab.onclick=regAbrir;
+document.getElementById('regX').onclick=regCerrar;
+regOv.addEventListener('click',e=>{ if(e.target===regOv) regCerrar(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&regOv.classList.contains('show')) regCerrar(); });
+
+document.getElementById('regCopy').onclick=()=>copiar(REG.length?regTexto():null, regCopyOk, 'Agregue al menos un resultado al registro.');
+
+/* Impresión del registro solo (no de la página completa) */
+document.getElementById('regPrintBtn').onclick=()=>{
+  if(!REG.length){ regCopyOk.className='esas-copy-ok err'; regCopyOk.textContent='Agregue al menos un resultado al registro.'; return; }
+  const p=document.getElementById('regPrint');
+  p.innerHTML=`<h1>Registro de evaluación · Recursos Clínicos en Cuidados Paliativos Universales · SS Ñuble</h1>
+    <div class="rp-pac"><b>Paciente:</b> ${esc(pacId()||'sin identificar')} &nbsp; <b>Fecha:</b> ${fechaHora()}${PAC.pro?` &nbsp; <b>Profesional:</b> ${esc(PAC.pro)}`:''}</div>
+    ${REG.map((r,i)=>`<div class="rp-it"><b>${i+1}. ${esc(r.tit)}</b>${esc(r.txt)}</div>`).join('')}
+    <div class="rp-pie">Documento con datos sensibles de salud (Ley 20.584). Incorpórelo a la ficha clínica y no lo deje expuesto.</div>`;
+  document.body.classList.add('print-reg');
+  const fin=()=>{ document.body.classList.remove('print-reg'); window.removeEventListener('afterprint',fin); };
+  window.addEventListener('afterprint',fin);
+  window.print();
+  setTimeout(fin,1500);
+};
+
+/* ---------- correo ---------- */
+const DOM_PERSONAL=['gmail.com','googlemail.com','hotmail.com','hotmail.cl','hotmail.es','outlook.com','outlook.cl','outlook.es','live.com','live.cl','msn.com','yahoo.com','yahoo.es','yahoo.cl','icloud.com','me.com','proton.me','protonmail.com','aol.com'];
+let mailConfirmado='';
+try{ const m=localStorage.getItem(LS_MAIL); if(m){ regMail.value=m; regMailRec.checked=true; } }catch(e){}
+regMail.addEventListener('input',()=>{ mailConfirmado=''; regSend.classList.remove('warn'); regSend.textContent='Abrir correo'; regMailAlerta.classList.remove('show'); });
+regMailRec.addEventListener('change',()=>{ try{ if(!regMailRec.checked) localStorage.removeItem(LS_MAIL); }catch(e){} });
+
+regSend.onclick=()=>{
+  const al=(h)=>{ regMailAlerta.innerHTML=h; regMailAlerta.classList.add('show'); };
+  regMailAlerta.classList.remove('show');
+  const addr=(regMail.value||'').trim();
+  if(!REG.length) return al('<b>El registro está vacío.</b> Agregue al menos un resultado.');
+  if(!pacId()) return al('<b>Falta identificar al paciente.</b> Anote iniciales y n.º de ficha: sin ellos no podrá saber después a quién corresponde el correo.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)) return al('<b>Revise la dirección de correo.</b>');
+  const dom=addr.split('@')[1].toLowerCase();
+  if(DOM_PERSONAL.includes(dom) && mailConfirmado!==addr){
+    mailConfirmado=addr;
+    regSend.classList.add('warn'); regSend.textContent='Enviar de todos modos';
+    return al(`<b>«${esc(dom)}» parece un correo personal.</b> Los datos de salud de los pacientes deben circular por el correo institucional, que tiene los resguardos del establecimiento. Use su casilla institucional; si su establecimiento no le asigna una, puede continuar con el botón.`);
+  }
+  try{ if(regMailRec.checked) localStorage.setItem(LS_MAIL,addr); else localStorage.removeItem(LS_MAIL); }catch(e){}
+  const asunto='Registro evaluación CPU · '+fechaHora();
+  const cuerpo=regTexto()+'\n\n—\nContiene datos sensibles de salud (Ley 20.584). Regístrelo en la ficha clínica, no lo reenvíe y elimine este correo una vez registrado.';
+  const url=`mailto:${encodeURIComponent(addr)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  if(url.length>1900) al('<b>El registro es largo.</b> Algunos programas de correo cortan mensajes extensos al abrirlos así: revise que llegue completo o use «Copiar todo».');
+  else { regMailAlerta.innerHTML='Abriendo su programa de correo… Si no se abre, use «Copiar todo» y péguelo en un correo nuevo.'; regMailAlerta.classList.add('show'); }
+  window.location.href=url;
+};
+
+/* ---------- nuevo paciente ---------- */
+const REINICIOS=[];   // cada módulo registra aquí su función de limpieza
+function nuevoPaciente(){
+  if(REG.length && !confirm(`¿Terminar con este paciente?\n\nSe borrarán la identificación, el registro (${REG.length} resultado${REG.length>1?'s':''}) y todas las escalas. Asegúrese de haberlo copiado, impreso o enviado.`)) return;
+  PAC.ini=PAC.fic=PAC.pro='';
+  REG.length=0; REG_ID=null;
+  REINICIOS.forEach(f=>{ try{ f(); }catch(e){} });
+  document.querySelectorAll('.add-ok,.esas-copy-ok').forEach(m=>{ m.textContent=''; m.className=m.className.replace(/\berr\b/,'').trim(); });
+  document.querySelectorAll('.esas-copy-box').forEach(b=>{ b.value=''; b.classList.remove('show'); });
+  regCerrar(); pacSync();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('regNuevo').onclick=nuevoPaciente;
+pacSync();
+
+/* ══════════════════════════════════════════════════════════
+   Evaluación del dolor · Protocolo PR-Dolor.PAL.01 HCHM–HRÑ
+   Los descriptores se transcriben del protocolo, sin cambios.
+   Interpretación según el texto del protocolo:
+   · EN/EV/EVA: se registra el valor exacto; sin categorías que
+     asignen tratamiento. EVA en mm, no equivale a EN.
+   · PAINAD: total 0–10 sin categorías de intensidad.
+   · CPOT ≥3 y BPS ≥6: señal de conductas indicativas de dolor;
+     valores menores no se registran como ausencia de dolor.
+   · BPI: intensidad (máximo o media de 4) e interferencia (media
+     de 7) por separado; no se completa por inferencia.
+   · DN4: ≥4/10 sugestivo; incompleto → no se aplica el corte.
+   ══════════════════════════════════════════════════════════ */
+const MOMENTOS=['Dolor actual','En reposo','Durante movimiento o movilización','Durante cuidados o procedimiento','Después de una intervención','Otro'];
+const RESPUESTA=['Responde verbalmente','Responde señalando','Responde por escrito','Con otros apoyos (ver observaciones)'];
+const DOL_GRUPOS=[['auto','Autorreporte de intensidad'],['obs','Observacionales · sin autorreporte fiable'],['multi','Multidimensional'],['mec','Mecanismo']];
+
+const PAINAD_IT=[
+  {k:'p1',c:'respiración',n:'Respiración independiente de la vocalización',o:['Normal','Respiración laboriosa esporádica. Cortos periodos de hiperventilación.','Respiración laboriosa y ruidosa. Cortos periodos de hiperventilación. Respiración de Cheyne-Stokes.']},
+  {k:'p2',c:'vocalización negativa',n:'Vocalización negativa',o:['Ninguna','Gemidos o lamentos esporádicos. Habla con volumen bajo o desaprobación.','Llamadas agitadas o repetitivas. Gemidos o lamentos con volumen alto, llanto.']},
+  {k:'p3',c:'expresión facial',n:'Expresión facial',o:['Sonriente o inexpresiva','Triste, asustada o ceñuda.','Muecas de disgusto o desaprobación.']},
+  {k:'p4',c:'lenguaje corporal',n:'Lenguaje corporal',o:['Relajado','Tenso, anda de un lado para otro, no deja de mover las manos.','Rígido, puños cerrados, rodillas flexionadas, agarra / empuja, agresividad física.']},
+  {k:'p5',c:'capacidad de alivio',n:'Capacidad de alivio',o:['No necesita alivio','Se distrae o tranquiliza por la voz o el contacto.','No es posible aliviarlo, distraerlo o tranquilizarlo.']}
+];
+const CPOT_IT=[
+  {k:'c1',n:'Expresión facial',o:[['Relajado, neutro','No se observa tensión muscular'],['Tenso','Presencia de ceño fruncido, cejas bajadas, órbitas de los ojos contraídas'],['Muecas','Todos los movimientos faciales anteriores más los párpados fuertemente cerrados']]},
+  {k:'c2',n:'Movimientos del cuerpo',o:[['Ausencia de movimientos','No se mueve nada (esto no significa necesariamente ausencia de dolor)'],['Protección','Movimientos lentos, cautelosos, se toca o frota el sitio donde le duele, busca atención a través de movimientos'],['Agitado','Empuja el tubo, intentos de sentarse, mueve los labios, no obedece órdenes, atosiga al personal, trata de salirse de la cama']]},
+  {k:'c3',n:'Tensión muscular',s:'Evaluación por flexión y extensión pasiva',o:[['Relajado','No resistencia a movimientos pasivos'],['Tenso, rígido','Resistencia a movimientos pasivos'],['Muy tenso o muy rígido','Fuerte resistencia a movimientos pasivos, incapacidad para terminarlos']]}
+];
+const CPOT_VENT={k:'c4',n:'Adaptación al ventilador',s:'Pacientes intubados',o:[['Bien adaptado al ventilador','No se activan las alarmas, fácil ventilación'],['Tose, pero se adapta','Las alarmas paran espontáneamente'],['Lucha con el ventilador','Asincronía: la ventilación se para, las alarmas se activan frecuentemente']]};
+const CPOT_VOC ={k:'c4',n:'Vocalización',s:'Pacientes extubados',o:[['Habla con tono normal o no habla',''],['Suspiros, gemidos',''],['Gritos, sollozos','']]};
+const BPS_IT=[
+  {k:'b1',n:'Expresión facial',o:['Relajada','Parcialmente tensa (bajando las cejas)','Totalmente tensa (con los párpados cerrados)','Haciendo muecas']},
+  {k:'b2',n:'Miembros superiores',o:['Relajados','Parcialmente flexionados','Totalmente flexionados (hasta los dedos)','Permanentemente contraídos']},
+  {k:'b3',n:'Ventilación mecánica',o:['Tolera el movimiento','Tose, pero tolera la ventilación mecánica la mayor parte del tiempo','Lucha contra el ventilador mecánico','Imposibilidad de controlar el ventilador mecánico']}
+];
+const BPI_INT=[
+  {k:'q3',n:'3) Su dolor en su PEOR forma en las últimas 24 horas',c:'máximo'},
+  {k:'q4',n:'4) Su dolor en su forma más LEVE en las últimas 24 horas',c:'mínimo'},
+  {k:'q5',n:'5) Su dolor en PROMEDIO',c:'promedio'},
+  {k:'q6',n:'6) Cuánto dolor tiene AHORA MISMO',c:'actual'}
+];
+const BPI_INTF=[
+  {k:'iA',n:'A. Actividad general'},{k:'iB',n:'B. Humor'},{k:'iC',n:'C. Capacidad para caminar'},
+  {k:'iD',n:'D. Trabajo normal (incluye trabajo en el hogar y fuera del hogar)'},
+  {k:'iE',n:'E. Relaciones con otras personas'},{k:'iF',n:'F. Sueño'},{k:'iG',n:'G. Disfrute de la vida'}
+];
+const DN4_IT=[
+  {g:'Entrevista al paciente',q:'1. ¿Tiene su dolor alguna de estas características?',it:[['d1','Quemazón'],['d2','Sensación de frío doloroso'],['d3','Descargas eléctricas']]},
+  {g:null,q:'2. ¿Tiene en la zona donde le duele alguno de estos síntomas?',it:[['d4','Hormigueo'],['d5','Pinchazos'],['d6','Entumecimiento'],['d7','Escozor']]},
+  {g:'Exploración del paciente',q:'3. ¿Se evidencia en la exploración alguno de estos signos en la zona dolorida?',it:[['d8','Hipoestesia al tacto'],['d9','Hipoestesia al pinchazo']]},
+  {g:null,q:'4. ¿El dolor se provoca o intensifica por…?',it:[['d10','El roce']]}
+];
+const EV_CATS=['Ningún dolor','Dolor leve','Dolor moderado','Dolor intenso'];
+
+/* ---------- piezas de interfaz ---------- */
+const fN=n=>(Math.round(n*10)/10).toLocaleString('es-CL');
+function escala(f,st,a0,a10,pct){
+  const vals=pct?[0,10,20,30,40,50,60,70,80,90,100]:[0,1,2,3,4,5,6,7,8,9,10];
+  return `<div class="dol-scale${pct?' pct':''}">${vals.map(v=>`<button type="button" data-f="${f}" data-v="${v}" class="${st[f]===v?'on':''}">${v}${pct?'%':''}</button>`).join('')}</div>
+    <div class="dol-anch"><span>${a0}</span><span>${a10}</span></div>`;
+}
+function opciones(it,st,base){
+  return `<div class="dol-q"><div class="dol-qt">${it.n}${it.s?`<small>${it.s}</small>`:''}</div><div class="dol-opts">${
+    it.o.map((o,i)=>{ const v=i+base, t=Array.isArray(o)?o:[o,''];
+      return `<button type="button" class="dol-opt ${st[it.k]===v?'on':''}" data-f="${it.k}" data-v="${v}"><span class="sc">${v}</span><span class="dl"><b>${esc(t[0])}</b>${t[1]?esc(t[1]):''}</span></button>`;}).join('')
+  }</div></div>`;
+}
+function sino(k,txt,st){
+  return `<div class="dol-yn"><span>${txt}</span><span class="seg-tog">
+    <button type="button" data-f="${k}" data-v="1" class="${st[k]===1?'on':''}">Sí</button>
+    <button type="button" data-f="${k}" data-v="0" class="${st[k]===0?'on no':''}">No</button></span></div>`;
+}
+function campo(f,lab,st,ph,cls){ return `<div class="calc-field ${cls||''}"><label>${lab}</label><input class="dol-in" data-f="${f}" value="${esc(st[f]||'')}" placeholder="${ph||''}" maxlength="140" autocomplete="off"></div>`; }
+function selector(f,lab,st,ops){ return `<div class="calc-field"><label>${lab}</label><select class="dol-in" data-f="${f}"><option value="">Seleccione…</option>${ops.map(o=>`<option ${st[f]===o?'selected':''}>${o}</option>`).join('')}</select></div>`; }
+function contexto(st,o){
+  o=o||{};
+  return `<div class="dol-ctx">
+    ${campo('loc',o.locLab||'Dolor evaluado (localización)',st,o.locPh||'ej. lumbar, cadera derecha')}
+    ${o.sinMom?'':selector('mom',o.momLab||'Momento o contexto',st,MOMENTOS)}
+    ${o.resp?selector('resp','Forma de respuesta',st,RESPUESTA):''}
+    ${campo('obs','Observaciones, apoyos o limitaciones (opcional)',st,'ej. evaluado con apoyo de cuidadora','full')}
+  </div>`;
+}
+/* frase común: «· lumbar · en reposo» */
+function cola(st){
+  let t='';
+  if(st.loc) t+=' · '+st.loc.trim();
+  if(st.mom) t+=' · '+st.mom.toLowerCase();
+  return t;
+}
+function extras(st){
+  let t='';
+  if(st.resp) t+=' '+st.resp+'.';
+  if(st.obs) t+=' '+st.obs.trim().replace(/\.$/,'')+'.';
+  return t;
+}
+const nombresPend=(items,st)=>items.filter(i=>st[i.k]===undefined||st[i.k]===null).map(i=>i.n.replace(/^\d\)\s*/,'').toLowerCase());
+
+/* ---------- instrumentos ---------- */
+const INS=[
+ {k:'en',g:'auto',n:'Escala numérica',s:'EN · 0 a 10',
+  ficha:'Escala de autorreporte, <b>preferente</b> cuando la persona comprende una graduación numérica. Explique que <b>0 es ausencia de dolor y 10 el peor dolor imaginable</b> y pida el número entero que mejor lo representa. Precise qué dolor y en qué momento. El profesional o el cuidador no asignan la puntuación en lugar de la persona.',
+  html:st=>contexto(st,{resp:true})+`<div class="dol-q"><div class="dol-qt">Puntuación comunicada por la persona</div>${escala('v',st,'0 · Sin dolor','10 · Peor dolor imaginable')}</div>`,
+  calc:st=>{
+    if(st.v==null) return {falta:'Marque la puntuación que comunica la persona.'};
+    return {big:st.v,u:'/10',t:'EN'+cola(st),
+      interp:'Se registra la puntuación exacta junto con la localización, el momento y el contexto. <b>Las categorías de intensidad no asignan tratamiento</b>: una puntuación elevada motiva evaluación y alivio oportunos, verificando la seguridad de la opción. Si hay dolor en reposo y en movimiento, registre ambos por separado.',
+      txt:`EN ${st.v}/10${cola(st)}.${extras(st)}`};
+  }},
+ {k:'ev',g:'auto',n:'Escala verbal',s:'EV · 4 categorías',
+  ficha:'Para quien entiende mejor palabras que números. Presente <b>las cuatro categorías completas, en su orden</b>, y pida que señale la que mejor describe la intensidad de dolor que siente en ese momento. Es la versión institucional: no agregue ni quite opciones.',
+  html:st=>contexto(st,{resp:true})+`<div class="dol-q"><div class="dol-qt">Categoría seleccionada por la persona</div><div class="dol-cats">${EV_CATS.map(c=>`<button type="button" data-f="v" data-v="${c}" class="${st.v===c?'on':''}">${c}</button>`).join('')}</div></div>`,
+  calc:st=>{
+    if(!st.v) return {falta:'Marque la categoría que elige la persona.'};
+    return {big:st.v,u:'',t:'Escala verbal'+cola(st),
+      interp:'Se registra la categoría exacta. <b>No se convierte a número</b> ni se cambian sus términos durante el seguimiento; para comparar en el tiempo use siempre esta misma versión.',
+      txt:`Escala verbal (versión institucional de 4 categorías): «${st.v.toLowerCase()}»${cola(st)}.${extras(st)}`};
+  }},
+ {k:'eva',g:'auto',n:'EVA',s:'Escala visual analógica',
+  ficha:'Alternativa cuando la persona comprende la tarea y puede marcar una línea. <b>Se aplica sobre la hoja impresa</b> con una línea de exactamente 100 mm (compruebe el tamaño en las copias). Aquí solo se anota la medición: mida en milímetros desde el extremo «sin dolor» hasta la marca. Esta herramienta no muestra la línea en pantalla porque su largo cambia según el dispositivo. Si la persona no puede marcar, elija otro instrumento en lugar de modificar la tarea.',
+  html:st=>contexto(st)+`<div class="dol-q"><div class="dol-qt">Distancia medida desde el extremo «sin dolor»</div><div class="dol-mm"><input class="dol-in" data-f="mm" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0 a 100" value="${st.mm??''}"><span>mm</span></div></div>`,
+  calc:st=>{
+    const v=parseFloat(st.mm);
+    if(st.mm===undefined||st.mm===''||isNaN(v)) return {falta:'Anote la distancia medida en milímetros.'};
+    if(v<0||v>100) return {falta:'<b>Revise la medición:</b> debe estar entre 0 y 100 mm.'};
+    return {big:fN(v),u:'/100 mm',t:`${fN(v/10)} cm`+cola(st),
+      interp:'Se registra el valor exacto en milímetros, <b>sin identificarlo como EN</b> ni agruparlo en intervalos.',
+      txt:`EVA ${fN(v)}/100 mm (${fN(v/10)}/10 cm)${cola(st)}.${extras(st)}`};
+  }},
+ {k:'painad',g:'obs',n:'PAINAD',s:'Demencia avanzada',
+  ficha:'Para personas con <b>demencia avanzada sin autorreporte fiable</b>, después de intentar el autorreporte con apoyos. Observe en reposo y, cuando sea seguro, durante cuidados o movilización; considere los cambios respecto de su comportamiento habitual y otras causas de malestar. Cinco componentes de 0 a 2.',
+  html:st=>contexto(st,{locLab:'Contexto clínico o zona sospechada (opcional)',locPh:'ej. sospecha de dolor en cadera',momLab:'Situación observada'})+PAINAD_IT.map(it=>opciones(it,st,0)).join(''),
+  calc:st=>{
+    const pend=nombresPend(PAINAD_IT,st);
+    if(pend.length) return {falta:`Faltan ${pend.length} de 5 componentes: <b>${pend.join(', ')}</b>.`};
+    const tot=PAINAD_IT.reduce((a,i)=>a+st[i.k],0);
+    const pos=PAINAD_IT.filter(i=>st[i.k]>0).map(i=>`${i.c} ${st[i.k]} (${i.o[st[i.k]].replace(/\.\s*/g,', ').replace(/,\s*$/,'').toLowerCase()})`);
+    return {big:tot,u:'/10',t:'PAINAD'+cola(st),
+      interp:'Informa sobre <b>conductas compatibles con dolor</b> y su evolución; <b>no equivale a una intensidad autorreportada</b> y no se traduce en categorías de dolor leve, moderado o intenso. Una puntuación baja no prueba ausencia de dolor; una elevada requiere evaluar el contexto y una respuesta individualizada. Integre la información del cuidador y el examen clínico.',
+      txt:`PAINAD ${tot}/10${cola(st)}. ${pos.length?'Componentes puntuados: '+pos.join('; ')+'.':'Sin componentes puntuados.'}${extras(st)}`};
+  }},
+ {k:'cpot',g:'obs',n:'CPOT',s:'Paciente crítico',
+  ficha:'Paciente crítico <b>sin autorreporte posible y con conductas observables</b>, intubado o no. Intente antes el autorreporte, aun con intubación. Diferencie la observación en reposo, durante procedimientos y después de la intervención. No se usa para confirmar o invalidar una puntuación comunicada por la persona.',
+  html:st=>{
+    const via=st.via||'intub';
+    return contexto(st,{locLab:'Contexto clínico (opcional)',locPh:'ej. postoperatorio abdominal',momLab:'Momento de la observación'})+
+      `<div class="seg-lab">El cuarto ítem depende de la condición del paciente</div><div class="seg-tog"><button type="button" data-f="via" data-v="intub" class="${via==='intub'?'on':''}">Intubado · adaptación al ventilador</button><button type="button" data-f="via" data-v="extub" class="${via==='extub'?'on':''}">Extubado · vocalización</button></div>`+
+      CPOT_IT.concat([via==='intub'?CPOT_VENT:CPOT_VOC]).map(it=>opciones(it,st,0)).join('');
+  },
+  calc:st=>{
+    const it4=(st.via||'intub')==='intub'?CPOT_VENT:CPOT_VOC, items=CPOT_IT.concat([it4]);
+    const pend=nombresPend(items,st);
+    if(pend.length) return {falta:`Faltan ${pend.length} de 4 indicadores: <b>${pend.join(', ')}</b>.`};
+    const tot=items.reduce((a,i)=>a+st[i.k],0), sig=tot>=3;
+    const det=items.map(i=>`${i.n.toLowerCase()} ${st[i.k]}`).join(', ');
+    return {big:tot,u:'/8',t:'CPOT · '+((st.via||'intub')==='intub'?'intubado':'extubado')+cola(st),alerta:sig,
+      interp: sig ? '<b>Puntuación de 3 o más:</b> señal de conductas indicativas de dolor según las referencias de cuidado crítico. Debe motivar una respuesta oportuna y contextualizada; no define por sí sola el fármaco ni la dosis. Reevalúe después de la intervención con el mismo instrumento.'
+                  : '<b>Puntuación de 0 a 2: no se registra como «ausencia de dolor».</b> Se documenta la puntuación observada y se integra con antecedentes y condiciones de observación. La sedación o el bloqueo neuromuscular pueden limitar la interpretación.',
+      txt:`CPOT ${tot}/8 (${(st.via||'intub')==='intub'?'intubado, con adaptación al ventilador':'extubado, con vocalización'})${cola(st)}: ${det}. ${sig?'Puntuación ≥3, conductas indicativas de dolor.':'Puntuación 0–2; no se interpreta como ausencia de dolor.'}${extras(st)}`};
+  }},
+ {k:'bps',g:'obs',n:'BPS',s:'Crítico intubado',
+  ficha:'Escala de conductas indicadoras de dolor para el <b>adulto crítico intubado sin autorreporte</b>. Tres componentes de 1 a 4: <b>el mínimo es 3, no 0</b>. Use el instrumento adoptado por su unidad (CPOT o BPS) y no los aplique simultáneamente de rutina.',
+  html:st=>contexto(st,{locLab:'Contexto clínico (opcional)',locPh:'ej. aspiración de secreciones',momLab:'Momento de la observación'})+BPS_IT.map(it=>opciones(it,st,1)).join(''),
+  calc:st=>{
+    const pend=nombresPend(BPS_IT,st);
+    if(pend.length) return {falta:`Faltan ${pend.length} de 3 componentes: <b>${pend.join(', ')}</b>.`};
+    const tot=BPS_IT.reduce((a,i)=>a+st[i.k],0), sig=tot>=6;
+    const det=BPS_IT.map(i=>`${i.n.toLowerCase()} ${st[i.k]}`).join(', ');
+    return {big:tot,u:'/12',t:'BPS · rango 3 a 12'+cola(st),alerta:sig,
+      interp: sig ? '<b>Puntuación de 6 o más:</b> señal de conductas indicativas de dolor; requiere una respuesta clínica oportuna. No constituye una orden automática de un medicamento específico.'
+                  : '<b>Puntuación de 3 a 5: no se interpreta automáticamente como ausencia de dolor.</b> Registre los componentes, el contexto y las limitaciones.',
+      txt:`BPS ${tot}/12${cola(st)}: ${det}. ${sig?'Puntuación ≥6, conductas indicativas de dolor.':'Puntuación 3–5; no se interpreta como ausencia de dolor.'}${extras(st)}`};
+  }},
+ {k:'bpi',g:'multi',n:'BPI',s:'Cuestionario breve del dolor',
+  ficha:'Evaluación complementaria de <b>intensidad e interferencia</b> en personas capaces de responder de forma fiable (dolor persistente o de difícil control, interferencia relevante, respuesta insuficiente, objetivos funcionales). <b>Período de recuerdo: últimas 24 horas.</b> No modifique las preguntas ni induzca respuestas. Si no se obtienen respuestas fiables, no lo complete con inferencias del equipo o del cuidador.',
+  html:st=>
+    `<div class="dol-q"><div class="dol-qt">1) A lo largo de la vida, muchos de nosotros hemos tenido dolor de vez en cuando (dolores de cabeza, torceduras de articulaciones y dolores de dientes). ¿Ha tenido usted hoy otro dolor diferente de estos tipos de dolor habituales?</div>
+      <div class="seg-tog"><button type="button" data-f="q1" data-v="1" class="${st.q1===1?'on':''}">Sí</button><button type="button" data-f="q1" data-v="0" class="${st.q1===0?'on':''}">No</button></div></div>
+     <div class="dol-q"><div class="dol-qt">2) Áreas en las que siente dolor<small>Reemplaza al diagrama corporal: anote las zonas y cuál duele más.</small></div>
+      <div class="dd-grid">${campo('q2','Zonas con dolor',st,'ej. región lumbar, ambas rodillas')}${campo('q2x','Zona que más duele',st,'ej. región lumbar')}</div></div>`+
+    BPI_INT.map(i=>`<div class="dol-q"><div class="dol-qt">${i.n}</div>${escala(i.k,st,'0 · Sin dolor','10 · El peor dolor imaginable')}</div>`).join('')+
+    `<div class="dol-q"><div class="dol-qt">7) ¿Qué tratamientos o medicamentos está recibiendo para su dolor?</div>${campo('q7','',st,'ej. morfina gotas 2 c/6 h, paracetamol')}</div>
+     <div class="dol-q"><div class="dol-qt">8) En las últimas 24 horas, ¿cuánto alivio le han proporcionado los tratamientos o medicaciones?</div>${escala('q8',st,'0% · Ningún alivio','100% · Alivio completo',true)}</div>
+     <div class="dol-sub">9) Cómo, durante las últimas 24 horas, el dolor interfirió con su…</div>`+
+    BPI_INTF.map(i=>`<div class="dol-q"><div class="dol-qt">${i.n}</div>${escala(i.k,st,'0 · No interfiere','10 · Interfiere completamente')}</div>`).join('')+
+    `<div class="dol-ctx">${campo('obs','Observaciones o limitaciones (opcional)',st,'ej. respondió mediante entrevista','full')}</div>`,
+  calc:st=>{
+    const ri=BPI_INT.filter(i=>st[i.k]!=null), rf=BPI_INTF.filter(i=>st[i.k]!=null);
+    if(!ri.length && !rf.length) return {falta:'Responda al menos los ítems de intensidad (3 a 6) y de interferencia (9 A–G).'};
+    const intCompleta=ri.length===4, intfCompleta=rf.length===7;
+    const mInt=intCompleta?BPI_INT.reduce((a,i)=>a+st[i.k],0)/4:null;
+    const mIntf=intfCompleta?BPI_INTF.reduce((a,i)=>a+st[i.k],0)/7:null;
+    const maxIntf=rf.length?Math.max(...rf.map(i=>st[i.k])):0;
+    const top=maxIntf>0?rf.filter(i=>st[i.k]===maxIntf).map(i=>i.n.replace(/^[A-G]\.\s*/,'').replace(/\s*\(.*\)/,'').toLowerCase()):[];
+    const stats=`<div class="dol-stats">
+      <div class="esas-stat"><div class="sl">Dolor máximo (ítem 3)</div><div class="sv">${st.q3??'—'}<small>/10</small></div></div>
+      <div class="esas-stat"><div class="sl">Media de intensidad</div><div class="sv">${mInt!=null?fN(mInt):'—'}<small>${mInt!=null?'/10':' faltan '+(4-ri.length)}</small></div></div>
+      <div class="esas-stat"><div class="sl">Media de interferencia</div><div class="sv">${mIntf!=null?fN(mIntf):'—'}<small>${mIntf!=null?'/10':' faltan '+(7-rf.length)}</small></div></div>
+      <div class="esas-stat"><div class="sl">Alivio (ítem 8)</div><div class="sv">${st.q8!=null?st.q8+'%':'—'}</div></div></div>`;
+    const incompleto=!intCompleta||!intfCompleta;
+    let interp='Intensidad e interferencia <b>se analizan por separado</b>. Identifique los ámbitos más afectados y explore cuáles son prioritarios para la persona, para fijar objetivos funcionales y seguir su evolución.';
+    if(top.length) interp+=` Mayor interferencia en: <b>${top.join(', ')}</b> (${maxIntf}/10).`;
+    if(incompleto) interp=`<b>Cuestionario incompleto.</b> ${!intCompleta?`Faltan ${4-ri.length} ítem(s) de intensidad: `+nombresPend(BPI_INT,st).join('; ')+'. ':''}${!intfCompleta?`Faltan ${7-rf.length} ítem(s) de interferencia. `:''}No se calcula la media que falta: si la persona no puede responder, documente la limitación en lugar de completarlo.`;
+    const p=[];
+    p.push('BPI forma breve (últimas 24 h)'+(incompleto?', incompleto':'')+'.');
+    if(st.q1!=null) p.push(`Otro dolor distinto de los habituales hoy: ${st.q1?'sí':'no'}.`);
+    if(st.q2) p.push(`Zonas con dolor: ${st.q2.trim()}${st.q2x?`; la que más duele: ${st.q2x.trim()}`:''}.`); else if(st.q2x) p.push(`Zona que más duele: ${st.q2x.trim()}.`);
+    if(ri.length) p.push('Intensidad: '+ri.map(i=>`${i.c} ${st[i.k]}`).join(', ')+(mInt!=null?`; media ${fN(mInt)}/10`:'')+'.');
+    if(rf.length) p.push('Interferencia: '+(mIntf!=null?`media ${fN(mIntf)}/10`:`${rf.length} de 7 ítems respondidos`)+(top.length?`; mayor en ${top.join(', ')} (${maxIntf}/10)`:'')+'.');
+    if(st.q8!=null) p.push(`Alivio con tratamiento: ${st.q8}%.`);
+    if(st.q7) p.push(`Tratamientos referidos: ${st.q7.trim()}.`);
+    if(st.obs) p.push(st.obs.trim().replace(/\.$/,'')+'.');
+    return {stats,interp,alerta:incompleto,t:'',txt:p.join(' ')};
+  }},
+ {k:'dn4',g:'mec',n:'DN4',s:'Componente neuropático',
+  ficha:'Apoya la evaluación de un <b>posible componente neuropático</b>; no mide intensidad ni reemplaza el diagnóstico. Son diez ítems: <b>siete de entrevista y tres de examen sensorial</b>, que debe realizar un profesional capacitado. Use los descriptores tal como están (por ejemplo, «frío doloroso» no es lo mismo que «frío»).',
+  html:st=>contexto(st,{locLab:'Dolor o territorio evaluado',locPh:'ej. dermatoma T6 izquierdo',sinMom:true})+
+    DN4_IT.map(b=>`${b.g?`<div class="dol-sub">${b.g}</div>`:''}<div class="dol-q"><div class="dol-qt">${b.q}</div>${b.it.map(([k,t])=>sino(k,`${k.slice(1)}. ${t}`,st)).join('')}</div>`).join(''),
+  calc:st=>{
+    const all=DN4_IT.flatMap(b=>b.it), resp=all.filter(([k])=>st[k]===0||st[k]===1);
+    if(!resp.length) return {falta:'Responda los diez ítems (Sí o No).'};
+    const pos=all.filter(([k])=>st[k]===1).map(([,t])=>t.toLowerCase());
+    const sum=pos.length;
+    if(resp.length<10){
+      const pend=all.filter(([k])=>!(st[k]===0||st[k]===1)).map(([,t])=>t.toLowerCase());
+      return {big:sum,u:'/10',t:`DN4 incompleto · ${resp.length} de 10 ítems`,alerta:true,
+        interp:`<b>No se aplica el punto de corte</b> porque faltan ítems: ${pend.join(', ')}. Si no puede completar la entrevista o el examen sensorial, registre los componentes pendientes y el motivo.`,
+        txt:`DN4 incompleto (${resp.length} de 10 ítems)${st.loc?' · '+st.loc.trim():''}: ${sum} ${sum===1?'positivo':'positivos'}${pos.length?' ('+pos.join(', ')+')':''}. Pendientes: ${pend.join(', ')}. No se aplica el punto de corte.${extras(st)}`};
+    }
+    const sug=sum>=4;
+    return {big:sum,u:'/10',t:'DN4 completo'+(st.loc?' · '+st.loc.trim():''),alerta:sug,
+      interp: sug ? '<b>DN4 de 4 o más: resultado sugestivo de componente neuropático.</b> Intégrelo con antecedentes, distribución y examen clínico; no reemplaza el diagnóstico.'
+                  : '<b>DN4 menor de 4: bajo el umbral de detección.</b> No excluye un componente neuropático ni demuestra que el dolor sea nociceptivo.',
+      txt:`DN4 completo ${sum}/10${st.loc?' · '+st.loc.trim():''}. ${sug?'Resultado sugestivo de componente neuropático':'Bajo el umbral de detección; no excluye componente neuropático'}.${pos.length?' Ítems positivos: '+pos.join(', ')+'.':''}${extras(st)}`};
+  }}
+];
+
+/* ---------- estado y pintado ---------- */
+const DOL={cur:'en',st:{}};
+INS.forEach(i=>DOL.st[i.k]={});
+const dolPick=document.getElementById('dolPick'), dolPanel=document.getElementById('dolPanel');
+const insAct=()=>INS.find(i=>i.k===DOL.cur);
+
+dolPick.innerHTML=DOL_GRUPOS.map(([g,t])=>`<div class="dol-grp">${t}</div><div class="dol-ins">${
+  INS.filter(i=>i.g===g).map(i=>`<button type="button" data-ins="${i.k}">${i.n}<small>${i.s}</small></button>`).join('')}</div>`).join('');
+
+function dolResHTML(){
+  const r=insAct().calc(DOL.st[DOL.cur]);
+  if(r.falta) return `<div class="dol-res vacio"><div class="dol-falta">${r.falta}</div></div>`;
+  return `<div class="dol-res">
+    ${r.stats||`<div class="dol-big"><span class="n">${r.big}</span><span class="u">${r.u}</span><span class="t">${esc(r.t)}</span></div>`}
+    <div class="dol-interp${r.alerta?' alerta':''}">${r.interp}</div>
+    <div class="dol-txt"><b>Texto para la ficha</b>${esc(r.txt)}</div>
+  </div>`;
+}
+function dolPintar(){
+  const i=insAct(), st=DOL.st[i.k];
+  dolPick.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.ins===i.k));
+  dolPanel.innerHTML=`<h3 class="tool-h">${i.n} · ${i.s}</h3>
+    <p class="dol-ficha">${i.ficha}</p>
+    <div id="dolForm">${i.html(st)}</div>
+    <div id="dolRes">${dolResHTML()}</div>
+    <div class="calc-btns no-print" style="max-width:620px">
+      <button class="btn-calc btn-reg" id="dolAdd" type="button">Agregar al registro</button>
+      <button class="btn-clear" id="dolCopy" type="button">Copiar</button>
+      <button class="btn-clear" id="dolClear" type="button">Limpiar</button>
+    </div>
+    <div class="add-ok" id="dolOk"></div>`;
+}
+function dolActualizar(){ document.getElementById('dolRes').innerHTML=dolResHTML(); document.getElementById('dolOk').textContent=''; }
+
+dolPick.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ins]'); if(!b) return;
+  DOL.cur=b.dataset.ins; dolPintar();
+  if(window.matchMedia('(max-width:760px)').matches) dolPanel.scrollIntoView({behavior:'smooth',block:'start'});
+});
+dolPanel.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-f]');
+  if(b){
+    const st=DOL.st[DOL.cur], f=b.dataset.f;
+    let v=b.dataset.v; if(/^\d+$/.test(v)) v=+v;
+    if(f==='via'){ st.via=v; delete st.c4; }
+    else st[f] = (st[f]===v ? null : v);
+    const y=window.scrollY;
+    document.getElementById('dolForm').innerHTML=insAct().html(st);
+    window.scrollTo(0,y);
+    dolActualizar();
+    return;
+  }
+  const id=e.target.closest('button')&&e.target.closest('button').id;
+  const r=()=>insAct().calc(DOL.st[DOL.cur]);
+  const ok=document.getElementById('dolOk');
+  if(id==='dolAdd'){ const x=r(); regAgregar(insAct().n, x.falta?null:x.txt, ok); }
+  if(id==='dolCopy'){ const x=r(); copiar(x.falta?null:x.txt, ok, 'Complete el instrumento antes de copiar.'); }
+  if(id==='dolClear'){ DOL.st[DOL.cur]={}; dolPintar(); }
+});
+['input','change'].forEach(ev=>dolPanel.addEventListener(ev,e=>{
+  const i=e.target.closest('.dol-in'); if(!i) return;
+  DOL.st[DOL.cur][i.dataset.f]=i.value;
+  dolActualizar();
+}));
+REINICIOS.push(()=>{ INS.forEach(i=>DOL.st[i.k]={}); DOL.cur='en'; dolPintar(); });
+dolPintar();
+
+/* ── Escalas existentes → registro de la atención ── */
+document.getElementById('eAdd').onclick=()=>regAgregar('ESAS-r', resumenESAS(), document.getElementById('eCopyOk'));
+document.getElementById('necAdd').onclick=()=>regAgregar('NECPAL-Chile', necResumen(), necCopyOk);
+document.getElementById('nec40Add').onclick=()=>regAgregar('NECPAL 4.0', nec40Resumen(), nec40CopyOk);
+REINICIOS.push(()=>document.getElementById('eReset').click());
+REINICIOS.push(()=>document.getElementById('necReset').click());
+REINICIOS.push(()=>document.getElementById('nec40Reset').click());
+['ddClear','mgClear','rClear'].forEach(id=>REINICIOS.push(()=>{ const b=document.getElementById(id); if(b) b.click(); }));
+
 /* ===== Cambio de vistas (pestañas) ===== */
 const tabBtns=document.querySelectorAll('.tab');
-const views={arsenal:document.getElementById('viewArsenal'), calc:document.getElementById('viewCalc'), esas:document.getElementById('viewEsas'), necpal:document.getElementById('viewNecpal')};
+const views={arsenal:document.getElementById('viewArsenal'), calc:document.getElementById('viewCalc'), dolor:document.getElementById('viewDolor'), esas:document.getElementById('viewEsas'), necpal:document.getElementById('viewNecpal')};
 tabBtns.forEach(btn=>btn.onclick=()=>{
   const v=btn.dataset.view;
   tabBtns.forEach(b=>b.classList.toggle('active',b===btn));
