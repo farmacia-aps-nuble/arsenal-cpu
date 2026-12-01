@@ -677,6 +677,93 @@ body.modal-open{overflow:hidden}
   #regPrint .rp-pie{margin-top:14px;font-size:10px;color:#555}
 }
 
+/* botones de correo */
+.reg-mail-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.reg-mail-btns .btn-mail{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-mail.alt{background:var(--surface);color:var(--azul-osc)}
+.btn-mail.alt:hover{background:var(--azul-claro)}
+.btn-mail.warn,.btn-mail.alt.warn{background:var(--amb);border-color:var(--amb);color:#fff}
+
+/* identificación compacta (cuando ya está completa) */
+.pac-sum{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pac-sum .ps-id{font-size:15px;font-weight:700;color:var(--azul-prof);font-family:'Source Serif 4',Georgia,serif}
+.pac-sum .ps-id small{font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:12px;color:var(--tinta-soft);margin-left:6px}
+.pac.min .pac-grid,.pac.min .pac-note,.pac.min .pac-rut{display:none!important}
+.pac.min .pac-sum{display:flex}
+.pac.min .pac-top{margin-bottom:6px}
+
+/* "Ver más" en textos introductorios largos */
+.vermas{display:none;border:0;background:none;color:var(--azul-osc);font-family:inherit;font-size:12.5px;font-weight:700;padding:0;margin:-10px 0 14px;cursor:pointer}
+
+/* ═══════════════════════════════════════════════════════════
+   Teléfono (≤ 760 px)
+   ═══════════════════════════════════════════════════════════ */
+#viewDolor .calc{overflow:visible}
+@media(max-width:760px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 12px}
+  /* cabecera compacta: deja la pantalla para el contenido */
+  header{padding:12px 0 11px}
+  .head-inner{flex-direction:row!important;text-align:left!important;gap:12px}
+  .head-inner img{width:42px!important;height:42px!important;padding:3px}
+  .head-txt h1{font-size:16.5px;line-height:1.2}
+  .head-txt .sub{font-size:11.5px;margin-top:2px}
+
+  /* pestañas → barra inferior fija, al alcance del pulgar */
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:70;border:0;border-top:1px solid rgba(255,255,255,.12);
+    padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px -8px rgba(0,0,0,.35)}
+  .tabs-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0;overflow:visible}
+  .tab{flex-direction:column;gap:3px;padding:8px 2px 7px!important;font-size:10.5px!important;font-weight:600;margin:0;
+    border:0;border-top:3px solid transparent;border-radius:0!important;justify-content:center;letter-spacing:-.01em}
+  .tab svg{width:20px!important;height:20px!important}
+  .tab.active{background:rgba(255,255,255,.1);color:#fff;border-top-color:#fff}
+  .controls{padding:10px 0}
+
+  /* tarjetas de escala a lo ancho */
+  .calc-wrap{margin:12px 0 4px}
+  .calc-head{padding:13px 14px;font-size:16px}
+  .calc-body{padding:2px 13px 16px}
+  .calc-intro.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .vermas{display:block}
+
+  /* iOS amplía la pantalla al escribir si la letra es menor de 16 px */
+  input,select,textarea,.calc-field input,.calc-field select,.dol-in{font-size:16px!important}
+  button{touch-action:manipulation}
+
+  /* identificación del paciente */
+  .pac{padding:11px 11px 9px}
+  .pac-top{margin-bottom:8px}
+  .pac-btn{padding:7px 11px}
+
+  /* selector de instrumentos: una fila deslizable que queda fija arriba */
+  .dol-pick{position:sticky;top:0;z-index:15;background:var(--surface);margin:10px -13px 0;padding:8px 13px 9px;
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);
+    -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .dol-pick::-webkit-scrollbar{display:none}
+  .dol-grp{display:none}
+  .dol-ins{display:flex!important;flex-wrap:nowrap;gap:6px}
+  .dol-ins button{flex:none;white-space:nowrap;scroll-snap-align:start;padding:7px 12px!important}
+  .dol-panel{scroll-margin-top:66px;margin-top:8px}
+  .dol-ctx{grid-template-columns:1fr;padding:10px}
+  .dol-opt{padding:10px}
+  .dol-yn span{font-size:14px}
+  .dol-big .n{font-size:30px}
+  .calc-btns{flex-wrap:wrap}
+  .calc-btns .btn-reg{flex:1 1 100%}
+
+  /* registro: hoja a pantalla completa */
+  .reg-fab{bottom:calc(74px + env(safe-area-inset-bottom));right:12px;padding:11px 15px;font-size:13.5px}
+  .reg-ov{padding:0;align-items:stretch}
+  .reg-box{border-radius:0;min-height:100%;max-width:none}
+  .reg-hd{position:sticky;top:0;z-index:2}
+  .reg-bd{padding:14px 13px calc(24px + env(safe-area-inset-bottom))}
+  .reg-mail-btns{grid-template-columns:1fr}
+  footer{padding-bottom:24px}
+}
+@media(max-width:360px){.tab{font-size:9.5px!important}}
+.t-osc .dol-pick{background:var(--surface)}
+@media print{ body{padding-bottom:0!important} .vermas,.pac-sum .pac-btn{display:none!important} }
+
 /* ===== Impresión ===== */
 @media print{
   /* El impreso siempre sale en claro, aunque la pantalla esté en modo noche. */
@@ -1251,16 +1338,22 @@ try{ if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentEle
 
       <div class="reg-sec">
         <h3>Enviar a mi correo institucional</h3>
-        <div class="reg-mail">
-          <div class="calc-field">
-            <label for="regMail">Su correo institucional</label>
-            <input id="regMail" type="email" autocomplete="email" placeholder="nombre.apellido@redsalud.gob.cl" inputmode="email">
-          </div>
-          <button class="btn-mail" id="regSend" type="button">Abrir correo</button>
+        <div class="calc-field" style="margin:0">
+          <label for="regMail">Su correo institucional</label>
+          <input id="regMail" type="email" autocomplete="email" placeholder="nombre.apellido@redsalud.gob.cl" inputmode="email">
         </div>
+        <div class="reg-mail-btns">
+          <button class="btn-mail" id="regSend" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            <span>Abrir mi app de correo</span></button>
+          <button class="btn-mail alt" id="regOwa" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span>Outlook web</span></button>
+        </div>
+        <p class="reg-legal" style="margin-top:7px"><b>App de correo:</b> abre Outlook (u otra app) del teléfono o del computador con el mensaje listo. <b>Outlook web:</b> para computadores sin Outlook instalado; copia el resultado y abre un correo nuevo en outlook.office.com, donde solo debe <b>pegar</b> (Ctrl+V o mantener presionado → Pegar).</p>
         <label class="reg-chk"><input type="checkbox" id="regMailRec"> Recordar mi correo en este dispositivo (solo su dirección, nunca datos del paciente)</label>
         <div class="reg-alerta" id="regMailAlerta"></div>
-        <p class="reg-legal">Se abrirá <b>su propio programa de correo</b> con el mensaje ya redactado; usted revisa y envía. Esta página no envía ni recibe nada: no tiene servidor y no guarda los resultados. El asunto del correo no lleva datos del paciente. <b>El contenido es dato sensible de salud</b> (Ley 20.584, art. 12; Ley 19.628): envíelo solo a su casilla institucional, no lo reenvíe, y <b>elimínelo una vez registrado en la ficha clínica</b>. Si no se abre su correo, use «Copiar todo» y péguelo en un mensaje nuevo.</p>
+        <p class="reg-legal">Se abrirá <b>su propio programa de correo</b> con el mensaje ya redactado; usted revisa y envía. Esta página no envía ni recibe nada: no tiene servidor y no guarda los resultados. El asunto del correo no lleva datos del paciente. <b>El contenido es dato sensible de salud</b> (Ley 20.584, art. 12; Ley 19.628): envíelo solo a su casilla institucional, no lo reenvíe, y <b>elimínelo una vez registrado en la ficha clínica</b>. Los datos del paciente nunca van en la dirección web, para que no queden en el historial del navegador.</p>
       </div>
 
       <div class="reg-sec">
@@ -2227,6 +2320,7 @@ const PAC={ini:'',fic:'',pro:''};
 const REG=[];          // {tit, txt}
 let REG_ID=null;       // identificador vigente al agregar la primera entrada
 const LS_MAIL='cpu_correo_profesional';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const ICO_USER='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
 const ICO_LOCK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
@@ -2240,6 +2334,7 @@ function pacHTML(){ return `
       <button type="button" class="pac-btn" data-act="nuevo">Nuevo paciente</button>
     </span>
   </div>
+  <div class="pac-sum"><span class="ps-id"></span><button type="button" class="pac-btn" data-act="edit">Editar</button></div>
   <div class="pac-grid">
     <div class="calc-field"><label>Iniciales</label><input class="pac-in pac-ini" data-k="ini" aria-label="Iniciales del paciente" maxlength="5" placeholder="ej. JPR" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
     <div class="calc-field"><label>N.º de ficha clínica</label><input class="pac-in" data-k="fic" aria-label="Número de ficha clínica" maxlength="14" placeholder="ej. 12345" autocomplete="off" spellcheck="false"></div>
@@ -2265,6 +2360,8 @@ function pacSync(){
     a.classList.toggle('show',!!rut);
     a.innerHTML = rut ? '<b>Esto parece un RUT.</b> Si su establecimiento usa el RUT como número de ficha, anote solo lo indispensable para reconocer al paciente (por ejemplo, los últimos 4 dígitos junto con las iniciales). Evite que el RUT completo viaje por correo.' : '';
   });
+  document.querySelectorAll('.ps-id').forEach(x=>x.innerHTML = pacId() ? esc(pacId())+(PAC.pro?`<small>${esc(PAC.pro)}</small>`:'') : '');
+  if(!(PAC.ini && PAC.fic)) document.querySelectorAll('.pac').forEach(x=>x.classList.remove('min'));
   regUI();
 }
 document.addEventListener('input',e=>{
@@ -2279,6 +2376,18 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('.pac-btn'); if(!b) return;
   if(b.dataset.act==='reg') regAbrir();
   if(b.dataset.act==='nuevo') nuevoPaciente();
+  if(b.dataset.act==='edit'){
+    document.querySelectorAll('.pac').forEach(p=>p.classList.remove('min'));
+    const i=b.closest('.pac').querySelector('.pac-ini'); if(i) i.focus();
+  }
+});
+/* Con iniciales y ficha completas, la identificación se compacta a una línea al salir de ella */
+document.addEventListener('focusout',e=>{
+  const p=e.target.closest('.pac'); if(!p) return;
+  setTimeout(()=>{
+    if(p.contains(document.activeElement)) return;
+    if(PAC.ini && PAC.fic) document.querySelectorAll('.pac').forEach(x=>x.classList.add('min'));
+  },0);
 });
 
 /* ---------- registro ---------- */
@@ -2287,7 +2396,6 @@ const regList=document.getElementById('regList'), regPac=document.getElementById
 const regCopyOk=document.getElementById('regCopyOk');
 const regMail=document.getElementById('regMail'), regMailRec=document.getElementById('regMailRec');
 const regSend=document.getElementById('regSend'), regMailAlerta=document.getElementById('regMailAlerta');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dos=n=>String(n).padStart(2,'0');
 function fechaHora(d){ d=d||new Date(); return `${dos(d.getDate())}-${dos(d.getMonth()+1)}-${d.getFullYear()} ${dos(d.getHours())}:${dos(d.getMinutes())}`; }
 
@@ -2366,29 +2474,47 @@ document.getElementById('regPrintBtn').onclick=()=>{
 const DOM_PERSONAL=['gmail.com','googlemail.com','hotmail.com','hotmail.cl','hotmail.es','outlook.com','outlook.cl','outlook.es','live.com','live.cl','msn.com','yahoo.com','yahoo.es','yahoo.cl','icloud.com','me.com','proton.me','protonmail.com','aol.com'];
 let mailConfirmado='';
 try{ const m=localStorage.getItem(LS_MAIL); if(m){ regMail.value=m; regMailRec.checked=true; } }catch(e){}
-regMail.addEventListener('input',()=>{ mailConfirmado=''; regSend.classList.remove('warn'); regSend.textContent='Abrir correo'; regMailAlerta.classList.remove('show'); });
 regMailRec.addEventListener('change',()=>{ try{ if(!regMailRec.checked) localStorage.removeItem(LS_MAIL); }catch(e){} });
 
-regSend.onclick=()=>{
+const regOwa=document.getElementById('regOwa');
+function mailReset(){ mailConfirmado=''; [regSend,regOwa].forEach(b=>b.classList.remove('warn')); }
+regMail.addEventListener('input',mailReset);
+/* Valida y prepara el correo. Devuelve null si algo falta (y lo avisa). */
+function prepararCorreo(boton){
   const al=(h)=>{ regMailAlerta.innerHTML=h; regMailAlerta.classList.add('show'); };
   regMailAlerta.classList.remove('show');
   const addr=(regMail.value||'').trim();
-  if(!REG.length) return al('<b>El registro está vacío.</b> Agregue al menos un resultado.');
-  if(!pacId()) return al('<b>Falta identificar al paciente.</b> Anote iniciales y n.º de ficha: sin ellos no podrá saber después a quién corresponde el correo.');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)) return al('<b>Revise la dirección de correo.</b>');
+  if(!REG.length){ al('<b>El registro está vacío.</b> Agregue al menos un resultado.'); return null; }
+  if(!pacId()){ al('<b>Falta identificar al paciente.</b> Anote iniciales y n.º de ficha: sin ellos no podrá saber después a quién corresponde el correo.'); return null; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){ al('<b>Revise la dirección de correo.</b>'); return null; }
   const dom=addr.split('@')[1].toLowerCase();
   if(DOM_PERSONAL.includes(dom) && mailConfirmado!==addr){
-    mailConfirmado=addr;
-    regSend.classList.add('warn'); regSend.textContent='Enviar de todos modos';
-    return al(`<b>«${esc(dom)}» parece un correo personal.</b> Los datos de salud de los pacientes deben circular por el correo institucional, que tiene los resguardos del establecimiento. Use su casilla institucional; si su establecimiento no le asigna una, puede continuar con el botón.`);
+    mailConfirmado=addr; boton.classList.add('warn');
+    al(`<b>«${esc(dom)}» parece un correo personal.</b> Los datos de salud de los pacientes deben circular por el correo institucional, que tiene los resguardos del establecimiento. Si su establecimiento no le asigna uno, pulse el botón de nuevo para continuar.`);
+    return null;
   }
   try{ if(regMailRec.checked) localStorage.setItem(LS_MAIL,addr); else localStorage.removeItem(LS_MAIL); }catch(e){}
-  const asunto='Registro evaluación CPU · '+fechaHora();
-  const cuerpo=regTexto()+'\n\n—\nContiene datos sensibles de salud (Ley 20.584). Regístrelo en la ficha clínica, no lo reenvíe y elimine este correo una vez registrado.';
-  const url=`mailto:${encodeURIComponent(addr)}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-  if(url.length>1900) al('<b>El registro es largo.</b> Algunos programas de correo cortan mensajes extensos al abrirlos así: revise que llegue completo o use «Copiar todo».');
-  else { regMailAlerta.innerHTML='Abriendo su programa de correo… Si no se abre, use «Copiar todo» y péguelo en un correo nuevo.'; regMailAlerta.classList.add('show'); }
+  return {addr, asunto:'Registro evaluación CPU · '+fechaHora(),
+    cuerpo:regTexto()+'\n\n—\nContiene datos sensibles de salud (Ley 20.584). Regístrelo en la ficha clínica, no lo reenvíe y elimine este correo una vez registrado.', al};
+}
+regSend.onclick=()=>{
+  const c=prepararCorreo(regSend); if(!c) return;
+  const url=`mailto:${encodeURIComponent(c.addr)}?subject=${encodeURIComponent(c.asunto)}&body=${encodeURIComponent(c.cuerpo)}`;
+  if(url.length>1900) c.al('<b>El registro es largo.</b> Algunas apps cortan mensajes extensos al abrirlos así: revise que llegue completo, o use «Outlook web».');
+  else c.al('Abriendo su app de correo… Si no se abre nada, este equipo no tiene una app configurada: use «Outlook web».');
   window.location.href=url;
+};
+/* Outlook web: el cuerpo NO va en la URL (quedaría en el historial del navegador
+   y Outlook lo pierde si la sesión expiró). Se copia al portapapeles y se pega. */
+regOwa.onclick=async ()=>{
+  const c=prepararCorreo(regOwa); if(!c) return;
+  const win=window.open('about:blank','_blank');   // se abre en el mismo clic para que no lo bloquee el navegador
+  let copiado=false;
+  try{ await navigator.clipboard.writeText(c.cuerpo); copiado=true; }catch(e){}
+  const url='https://outlook.office.com/mail/deeplink/compose?to='+encodeURIComponent(c.addr)+'&subject='+encodeURIComponent(c.asunto);
+  if(win){ try{ win.opener=null; }catch(e){} win.location.href=url; } else window.open(url,'_blank','noopener');
+  c.al(copiado ? '<b>Resultado copiado.</b> En la pestaña de Outlook que se abrió, haga clic en el cuerpo del mensaje y pegue (Ctrl+V; en el teléfono, mantener presionado → Pegar).'
+               : '<b>No se pudo copiar automáticamente.</b> Use «Copiar todo» arriba y luego pegue en el correo que se abrió.');
 };
 
 /* ---------- nuevo paciente ---------- */
@@ -2405,6 +2531,18 @@ function nuevoPaciente(){
 }
 document.getElementById('regNuevo').onclick=nuevoPaciente;
 pacSync();
+
+/* En el teléfono, las introducciones largas se muestran en 3 líneas con «Ver más». */
+(function(){
+  if(!window.matchMedia('(max-width:760px)').matches) return;
+  document.querySelectorAll('#viewDolor .calc-intro, #viewEsas .calc-intro, #viewNecpal .calc-intro').forEach(p=>{
+    if(p.textContent.length<200) return;
+    p.classList.add('clamp');
+    const b=document.createElement('button'); b.type='button'; b.className='vermas'; b.textContent='Ver más';
+    b.onclick=()=>{ const c=p.classList.toggle('clamp'); b.textContent=c?'Ver más':'Ver menos'; };
+    p.after(b);
+  });
+})();
 
 /* ══════════════════════════════════════════════════════════
    Evaluación del dolor · Protocolo PR-Dolor.PAL.01 HCHM–HRÑ
